@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cấu trúc kênh &amp; Quy mô thị trường NPP — Zone 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hk-green:#00863C;
+    --hk-green-dark:#005F2B;
+    --hk-green-deeper:#003E1B;
+    --hk-green-light:#33A663;
+    --hk-green-soft:#E6F4EC;
+    --hk-red:#E30613;
+    --hk-gold:#D4B43B;
+    --ink:#0F1A14;
+    --ink-soft:#4A5E52;
+    --ink-mid:#2E4035;
+    --paper:#F4F7F4;
+    --card:#FFFFFF;
+    --line:#E0E5E0;
+    --muted:#6B756F;
+    --shadow-sm:0 1px 2px rgba(0,40,20,.04),0 2px 8px rgba(0,40,20,.04);
+    --shadow:0 2px 8px rgba(0,40,20,.06),0 16px 40px rgba(0,40,20,.08);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.cm-embed body{background:transparent}
+  html.cm-embed #cmRoot .cm-top{padding:12px 0 12px}
+  html.cm-embed #cmRoot .cm-top h1, html.cm-embed #cmRoot .cm-top .cm-eb{display:none}
+  /* v5 */
+  #cmVerdict{background:#fff;border:1px solid var(--line);border-left:5px solid var(--hk-green);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+  #cmVerdict.bad{border-left-color:var(--hk-red)} #cmVerdict.mid{border-left-color:var(--hk-gold)}
+  #cmVerdict .vd-eb{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--hk-green)}
+  #cmVerdict ol{margin:8px 0 0 18px;font-size:14px;line-height:1.6;color:var(--ink)}
+  #cmVerdict ol li b{font-variant-numeric:tabular-nums}
+  #cmVerdict .vd-act{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  #cmRoot .btn-s{font:inherit;font-size:12px;font-weight:700;color:var(--hk-green-dark);background:var(--hk-green-soft);border:1px solid rgba(0,134,60,.25);border-radius:8px;padding:6px 12px;cursor:pointer}
+  #cmRoot .btn-s:hover{background:#d4ecdd}
+  #cmRoot .cx-tg{font:inherit;font-size:12px;font-weight:700;color:var(--hk-green-dark);background:var(--hk-green-soft);border:none;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  #cmRoot .cx-sum{font-size:12px;color:var(--ink-soft);margin-top:2px}
+  #cmRoot .pl-sr{margin:4px 0 14px}
+  #cmRoot .pl-prog{font-size:12.5px;color:var(--ink-mid);background:#F7F9F7;border-radius:8px;padding:8px 12px;margin-bottom:12px}
+  #cmMap .map-box{height:440px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:#EEF1EE}
+  #cmMap .map-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px;color:var(--ink-soft)}
+  #cmMap .map-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  @media (max-width:860px){
+    #cmRoot table.t .mh{display:none}
+    #cmRoot table.t td.stk, #cmRoot table.t th.stk{position:sticky;left:0;background:#fff;z-index:2;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+    #cmRoot table.t th.stk{background:#F7F9F7;z-index:3}
+    #cmMap .map-box{height:320px}
+  }
+  #cmPlan .pl-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+  #cmPlan .pl-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;border-left:4px solid var(--line)}
+  #cmPlan .pl-card.w1{border-left-color:var(--hk-green)} #cmPlan .pl-card.w2{border-left-color:#7FA88E}
+  #cmPlan .pl-card.wk{border-left-color:var(--hk-gold)} #cmPlan .pl-card.wg{border-left-color:#B8C2BB}
+  #cmPlan .pl-card .l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  #cmPlan .pl-card .v{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  #cmPlan .pl-card .s{font-size:12px;color:var(--ink-soft)}
+  #cmRoot #cmPlan .pl-toggle{width:100%;align-items:center;font:inherit;text-align:left;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;color:inherit;padding-left:0;padding-right:0}
+  #cmPlan .pl-toggle:focus-visible{outline:2px solid var(--hk-green);outline-offset:4px;border-radius:8px}
+  #cmPlan .pl-rec{display:inline-block;margin-left:8px;font-size:10px;letter-spacing:.08em;background:var(--hk-gold);color:#3D3000;border-radius:4px;padding:2px 7px;vertical-align:middle}
+  #cmPlan .pl-chev{flex-shrink:0;font-size:12px;font-weight:700;color:var(--hk-green-dark);background:var(--hk-green-soft);border-radius:999px;padding:6px 12px;white-space:nowrap}
+  #cmRoot #cmPlan.open .pl-toggle{margin-bottom:12px}
+  #cmRoot #cmPlan:not(.open) .pl-toggle{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  #cmPlan .pl-more{font:inherit;font-size:12px;font-weight:700;color:var(--hk-green-dark);background:var(--hk-green-soft);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;margin-left:6px}
+  #cmPlan .pl-rule{font-size:12px;color:var(--ink-soft);margin:4px 0 12px}
+  #cmRoot .wv{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:5px;white-space:nowrap}
+  #cmRoot .wv.w1{background:#DFF2E6;color:var(--hk-green-dark)} #cmRoot .wv.w2{background:#EEF3EF;color:#4A6B55}
+  #cmRoot .wv.wk{background:#FFF4D6;color:#8A6D00} #cmRoot .wv.wg{background:#F1F3F1;color:var(--muted)}
+  #cmRoot .oa{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;color:#8A6D00;background:#FFF4D6;border-radius:4px;padding:1px 5px}
+  @media (max-width:860px){ #cmPlan .pl-cards{grid-template-columns:repeat(2,1fr)} }
+  html.cm-locked #cmRoot .cm-selrow, html.cm-locked #cmRoot #cmChips, html.cm-locked #cmRoot #cmZone{display:none!important}
+  body{font-family:'Inter','Helvetica Neue',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+  /* Toàn bộ CSS module scope theo #cmRoot để nhúng vào portal không đụng class sẵn có */
+  #cmRoot{--c-d:var(--hk-green);--c-s:var(--hk-gold);--c-v:#7FA88E;--c-x:#B8C2BB;font-variant-numeric:tabular-nums}
+  #cmRoot .cm-top{background:linear-gradient(105deg,var(--hk-green-deeper) 0%,var(--hk-green-dark) 50%,var(--hk-green) 100%);color:#fff;padding:22px 0 18px}
+  #cmRoot .cm-wrap{max-width:1400px;margin:0 auto;padding:0 24px}
+  #cmRoot .cm-eb{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  #cmRoot .cm-eb::before{content:"";width:18px;height:1.5px;background:currentColor;display:inline-block}
+  #cmRoot h1{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+  #cmRoot .cm-note{font-size:12.5px;color:rgba(255,255,255,.8);margin-top:6px;max-width:900px}
+  #cmRoot .cm-selrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  #cmRoot .cm-selrow label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  #cmRoot #cmNppSel{font:inherit;font-size:13.5px;font-weight:700;padding:8px 34px 8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.25);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2300863C'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;cursor:pointer;min-width:220px}
+  #cmRoot .cm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  #cmRoot .cm-chip{font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.15);color:#fff;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+  #cmRoot .cm-chip:hover{background:rgba(255,255,255,.18)}
+  #cmRoot .cm-chip.on{background:#fff;color:var(--hk-green-dark);border-color:#fff}
+  #cmRoot .cm-chip.nodata{opacity:.65;font-style:italic}
+
+  #cmRoot .cm-main{max-width:1400px;margin:0 auto;padding:18px 24px 40px}
+  #cmRoot .cm-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  #cmRoot .cm-kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;min-width:0}
+  #cmRoot .cm-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hk-green)}
+  #cmRoot .cm-kpi.k-d::before{background:var(--hk-green)}
+  #cmRoot .cm-kpi.k-v::before{background:var(--c-v)}
+  #cmRoot .cm-kpi.k-s::before{background:var(--hk-gold)}
+  #cmRoot .cm-kpi.k-t::before{background:var(--hk-green-dark)}
+  #cmRoot .cm-kpi.k-c::before{background:#2980b9}
+  #cmRoot .cm-kpi .lab{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  #cmRoot .cm-kpi .val{font-size:28px;font-weight:800;letter-spacing:-.025em;margin-top:4px;line-height:1.1;color:var(--ink)}
+  #cmRoot .cm-kpi .sub{font-size:12px;color:var(--muted);margin-top:6px;font-weight:500}
+  #cmRoot .cm-kpi .sub b{color:var(--ink-mid)}
+  #cmRoot .cm-kpis2{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin-top:12px}
+  #cmRoot .cm-kpi .row2{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+  #cmRoot .cm-kpi .row2 > div{min-width:0}
+  #cmRoot .cm-kpi .mini-lab{font-size:11px;color:var(--muted);font-weight:600}
+  #cmRoot .cm-kpi .mini-val{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  #cmRoot .badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:800;letter-spacing:.04em;vertical-align:2px}
+  #cmRoot .badge.pass{background:var(--hk-green-soft);color:var(--hk-green-dark)}
+  #cmRoot .badge.fail{background:#fce8e8;color:var(--hk-red)}
+  #cmRoot .badge.warn{background:#FBF3D9;color:#8A6D00}
+  #cmRoot .badge.opp{background:#E8F0FB;color:#1F5FA8}
+  #cmRoot .gauge{position:relative;height:10px;background:#EEF1EE;border-radius:6px;margin-top:10px;overflow:visible}
+  #cmRoot .gauge .fill{height:100%;border-radius:6px;background:var(--hk-green)}
+  #cmRoot .gauge .fill.bad{background:var(--hk-red)}
+  #cmRoot .gauge .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+  #cmRoot .gauge-lab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px;font-weight:600}
+  #cmRoot .up{color:var(--hk-green)}
+  #cmRoot .dn{color:var(--hk-red)}
+  #cmRoot .na{color:var(--muted)}
+
+  #cmRoot .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:20px 22px;margin-top:18px;min-width:0}
+  #cmRoot .panel-hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  #cmRoot .panel-hd h2{font-size:17px;font-weight:800;letter-spacing:-.015em}
+  #cmRoot .panel-hd h2 .accent{color:var(--hk-green)}
+  #cmRoot .panel-hd .meta{font-size:12px;color:var(--muted);font-weight:500}
+  #cmRoot .sec-eb{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--hk-green);margin-bottom:4px}
+  #cmRoot .sec-eb::before{content:"";width:18px;height:1.5px;background:var(--hk-green);display:inline-block}
+  #cmRoot .howto{font-size:12px;color:var(--ink-soft);background:var(--hk-green-soft);border-left:3px solid var(--hk-green);padding:9px 12px;border-radius:8px;margin-top:12px;line-height:1.55}
+  #cmRoot .howto b{color:var(--ink-mid)}
+  #cmRoot .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  #cmRoot .grid2 > .panel{margin-top:18px}
+
+  /* Flow (sơ đồ cấu trúc) */
+  #cmFlow .flow{display:grid;grid-template-columns:minmax(150px,1fr) minmax(90px,.9fr) minmax(170px,1.1fr) minmax(90px,.9fr) minmax(170px,1.1fr);grid-template-rows:auto auto;gap:14px 0;align-items:center}
+  #cmFlow .node{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:#fff;min-width:0}
+  #cmFlow .node .nl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  #cmFlow .node .nv{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  #cmFlow .node .ns{font-size:12px;color:var(--ink-soft);margin-top:2px}
+  #cmFlow .n-npp{grid-row:1 / span 2;grid-column:1;background:linear-gradient(135deg,var(--hk-green-deeper),var(--hk-green));color:#fff;border:none;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  #cmFlow .n-npp .nl,#cmFlow .n-npp .ns{color:rgba(255,255,255,.8)}
+  #cmFlow .n-d{grid-row:1;grid-column:3 / span 3;border-left:4px solid var(--c-d)}
+  #cmFlow .n-s{grid-row:2;grid-column:3;border-left:4px solid var(--c-s)}
+  #cmFlow .n-v{grid-row:2;grid-column:5;border-left:4px solid var(--c-v);background:#FAFCFA}
+  #cmFlow .lk{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:0 6px;min-width:0}
+  #cmFlow .lk .band{border-radius:0 6px 6px 0;min-height:4px;position:relative}
+  #cmFlow .lk .band::after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:8px solid currentColor}
+  #cmFlow .lk-d{grid-row:1;grid-column:2}
+  #cmFlow .lk-s{grid-row:2;grid-column:2}
+  #cmFlow .lk-v{grid-row:2;grid-column:4}
+  #cmFlow .lk-d .band{background:var(--c-d);color:var(--c-d)}
+  #cmFlow .lk-s .band{background:var(--c-s);color:var(--c-s)}
+  #cmFlow .lk-v .band{background:repeating-linear-gradient(45deg,var(--c-v) 0 6px,#A9C7B4 6px 12px);color:var(--c-v)}
+  #cmFlow .lk .lt{font-size:11px;font-weight:700;color:var(--ink-mid);text-align:center;margin-top:5px;line-height:1.3}
+  #cmFlow .lk .lt span{display:block;font-weight:500;color:var(--muted)}
+  #cmFlow .stack{margin-top:18px}
+  #cmFlow .stk-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+  #cmFlow .stk-lab{font-size:12px;font-weight:700;color:var(--ink-mid)}
+  #cmFlow .stk-bar{position:relative;display:flex;height:26px;border-radius:7px;overflow:visible;background:#EEF1EE}
+  #cmFlow .stk-bar > i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;min-width:0}
+  #cmFlow .stk-bar > i:first-child{border-radius:7px 0 0 7px}
+  #cmFlow .stk-bar > i:last-of-type{border-radius:0 7px 7px 0}
+  #cmFlow .stk-bar .mk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+  #cmFlow .stk-bar .mk span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;white-space:nowrap;color:var(--ink)}
+  #cmFlow .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);margin-top:12px}
+  #cmFlow .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+  /* Tables: mỗi bảng có wrapper riêng cuộn ngang */
+  #cmRoot .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+  #cmRoot table.t{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+  #cmRoot table.t th{background:#F7F9F7;color:var(--ink-soft);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);position:sticky;top:0}
+  #cmRoot table.t th.l,#cmRoot table.t td.l{text-align:left}
+  #cmRoot table.t td{padding:8px 10px;border-bottom:1px solid #EEF1EE;text-align:right}
+  #cmRoot table.t tbody tr:hover td{background:#FAFCFA}
+  #cmRoot table.t tfoot td{font-weight:800;background:#F7F9F7;border-top:1px solid var(--line)}
+  #cmRoot table.t th.sortable{cursor:pointer;user-select:none}
+  #cmRoot table.t th.sortable:hover{color:var(--hk-green-dark)}
+  #cmRoot table.t th .ar{color:var(--hk-green);margin-left:3px}
+  #cmRoot table.t td.nm{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  #cmRoot .ty{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:10px}
+  #cmRoot .ty.D{background:var(--hk-green-soft);color:var(--hk-green-dark)}
+  #cmRoot .ty.S{background:#FBF3D9;color:#8A6D00}
+  #cmRoot .ty.V{background:#EEF3EF;color:#3F6B50}
+  #cmRoot .ref td{color:var(--muted);font-style:italic}
+  #cmRoot .muted{color:var(--muted)}
+  #cmRoot .small{font-size:11.5px}
+
+  #cmGrowth .seg{margin-top:16px}
+  #cmGrowth .seg-row{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;margin-top:10px}
+  #cmGrowth .seg-lab{font-size:12px;font-weight:700;color:var(--ink-mid)}
+  #cmGrowth .seg-bar{display:flex;height:24px;border-radius:7px;overflow:hidden;background:#EEF1EE}
+  #cmGrowth .seg-bar > i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;min-width:0}
+  #cmGrowth .seg-n{font-size:11.5px;color:var(--muted);text-align:right}
+  #cmGrowth .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);margin-top:12px}
+  #cmGrowth .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  #cmGrowth .seg-tbl{margin-top:14px}
+
+  #cmSubs tr.sub-row{cursor:pointer}
+  #cmSubs tr.sub-row td:first-child::before{content:"▸";display:inline-block;width:14px;color:var(--hk-green);transition:transform .15s}
+  #cmSubs tr.sub-row.open td:first-child::before{transform:rotate(90deg)}
+  #cmSubs tr.sub-row.open td{background:var(--hk-green-soft)}
+  #cmSubs tr.sub-detail > td{background:#FAFCFA;padding:10px 12px 14px 26px;text-align:left;white-space:normal}
+  #cmSubs .inner{font-size:12px;border-collapse:collapse;width:100%;white-space:nowrap}
+  #cmSubs .inner th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);background:transparent;position:static}
+  #cmSubs .inner td{padding:4px 8px;border-bottom:1px dashed #E7ECE7;text-align:right}
+  #cmSubs .inner .l{text-align:left}
+  #cmSubs .inner-wrap{overflow-x:auto;max-width:100%}
+
+  #cmArea .seg-tabs,#cmOutlets .seg-tabs{display:inline-flex;background:#EEF1EE;border-radius:9px;padding:3px;gap:2px}
+  #cmRoot .seg-tabs button{font:inherit;font-size:12px;font-weight:700;border:none;background:transparent;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--ink-soft)}
+  #cmRoot .seg-tabs button.on{background:#fff;color:var(--hk-green-dark);box-shadow:var(--shadow-sm)}
+  #cmArea tr.opp td{background:#F3F7FD}
+  #cmArea .tw,#cmSubs .tw,#cmOutlets .tw{max-height:560px;overflow:auto}
+
+  #cmZone tbody tr{cursor:pointer}
+  #cmZone tbody tr.nodata{cursor:default;color:var(--muted)}
+
+  #cmOutlets .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  #cmOutlets .search{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:280px;max-width:100%}
+  #cmOutlets .search:focus{outline:2px solid var(--hk-green);outline-offset:1px}
+  #cmOutlets .more{display:block;margin:14px auto 0;font:inherit;font-size:12.5px;font-weight:700;padding:9px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  #cmOutlets .more:hover{background:var(--hk-green-soft);border-color:var(--hk-green);color:var(--hk-green-dark)}
+
+  #cmEmpty{display:none;text-align:center;padding:48px 20px}
+  #cmEmpty .ic{font-size:36px;color:var(--hk-gold);font-weight:800}
+  #cmEmpty h3{font-size:18px;font-weight:800;margin-top:6px}
+  #cmEmpty p{color:var(--ink-soft);font-size:13px;margin-top:6px;max-width:520px;margin-left:auto;margin-right:auto}
+
+  #cmFoot{font-size:11.5px;color:var(--muted);margin-top:22px;padding-top:14px;border-top:1px solid var(--line);line-height:1.6}
+  #cmFoot b{color:var(--ink-mid)}
+
+  @media(max-width:1100px){
+    #cmRoot .cm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #cmRoot .cm-kpis2{grid-template-columns:1fr 1fr}
+    #cmRoot .cm-kpis2 .cm-kpi:first-child{grid-column:1 / span 2}
+    #cmRoot .grid2{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:860px){
+    #cmRoot .cm-wrap,#cmRoot .cm-main{padding-left:14px;padding-right:14px}
+    #cmRoot h1{font-size:20px}
+    #cmRoot .cm-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    #cmRoot .cm-chips::-webkit-scrollbar{display:none}
+    #cmRoot #cmNppSel{width:100%}
+    #cmRoot .cm-selrow label{width:100%}
+    #cmRoot .cm-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #cmRoot .cm-kpis2{grid-template-columns:minmax(0,1fr);gap:10px}
+    #cmRoot .cm-kpis2 .cm-kpi:first-child{grid-column:auto}
+    #cmRoot .cm-kpi{padding:13px 14px}
+    #cmRoot .cm-kpi .val{font-size:22px}
+    #cmRoot .panel{padding:16px 14px;margin-top:14px;border-radius:12px}
+    #cmRoot .panel-hd h2{font-size:15px}
+    #cmFlow .flow{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:0}
+    #cmFlow .n-npp,#cmFlow .n-d,#cmFlow .n-s,#cmFlow .n-v,#cmFlow .lk-d,#cmFlow .lk-s,#cmFlow .lk-v{grid-row:auto;grid-column:auto}
+    #cmFlow .n-npp{order:1}
+    #cmFlow .lk-d{order:2}
+    #cmFlow .n-d{order:3}
+    #cmFlow .lk-s{order:4}
+    #cmFlow .n-s{order:5}
+    #cmFlow .lk-v{order:6}
+    #cmFlow .n-v{order:7}
+    #cmFlow .lk{flex-direction:row;align-items:center;gap:10px;padding:8px 0 8px 18px}
+    #cmFlow .lk .band{min-width:4px;height:26px !important;border-radius:0 0 6px 6px;flex:0 0 auto}
+    #cmFlow .lk .band::after{right:auto;left:50%;top:auto;bottom:-10px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid currentColor}
+    #cmFlow .lk .lt{text-align:left;margin-top:0}
+    #cmFlow .stk-row{grid-template-columns:minmax(0,1fr)}
+    #cmFlow .stk-row .stk-lab{margin-top:6px}
+    #cmGrowth .seg-row{grid-template-columns:70px minmax(0,1fr) 46px;gap:8px}
+    #cmOutlets .search{width:100%}
+    #cmRoot table.t{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div id="cmRoot">
+  <header class="cm-top">
+    <div class="cm-wrap">
+      <div class="cm-eb">HEINEKEN Vietnam · HCM Zone 4</div>
+      <h1>Cấu trúc kênh &amp; Quy mô thị trường NPP — Zone 4</h1>
+      <div class="cm-note" id="cmDataNote"></div>
+      <div class="cm-selrow">
+        <label for="cmNppSel">Chọn NPP</label>
+        <select id="cmNppSel" aria-label="Chọn NPP"></select>
+      </div>
+      <div class="cm-chips" id="cmChips" role="tablist"></div>
+    </div>
+  </header>
+
+  <main class="cm-main">
+    <section id="cmEmpty" class="panel">
+      <div class="ic">!</div>
+      <h3 id="cmEmptyTitle">Chưa có dữ liệu</h3>
+      <p id="cmEmptyText"></p>
+    </section>
+
+    <div id="cmBody">
+      <!-- 1b. Kết luận (#6) -->
+      <section id="cmVerdict" aria-live="polite">
+        <div class="vd-eb">Kết luận nhanh</div>
+        <ol id="vdList"></ol>
+        <div class="vd-act"><button type="button" class="btn-s" id="vdDl">⬇ Tải danh sách Đợt 1 (Excel)</button><button type="button" class="btn-s" id="vdOpen">Xem lộ trình chi tiết</button></div>
+      </section>
+
+      <!-- 2. KPI -->
+      <section id="cmKpi">
+        <div class="cm-kpis">
+          <div class="cm-kpi k-t"><div class="lab">Tổng outlet</div><div class="val" id="kTotalN">—</div><div class="sub" id="kTotalSub"></div></div>
+          <div class="cm-kpi k-d"><div class="lab">Outlet trực tiếp</div><div class="val" id="kDirectN">—</div><div class="sub" id="kDirectSub"></div></div>
+          <div class="cm-kpi k-v"><div class="lab">Outlet qua sub (VOS)</div><div class="val" id="kVosN">—</div><div class="sub" id="kVosSub"></div></div>
+          <div class="cm-kpi k-s"><div class="lab">Số sub</div><div class="val" id="kSubN">—</div><div class="sub" id="kSubSub"></div></div>
+          <div class="cm-kpi k-c"><div class="lab">Bao phủ trực tiếp</div><div class="val" id="kCov">—</div><div class="sub" id="kCovSub">Mục tiêu 65%</div></div>
+        </div>
+        <div class="cm-kpis2">
+          <div class="cm-kpi k-d">
+            <div class="lab" title="Theo TIP, bình quân 3 tháng (L3M) — ổn định hơn LM vì sell-in sub dao động theo tháng. Tab Channel dùng thực đạt tháng này.">Volume L3M · TIP (k/t) <span id="kShareBadge"></span></div>
+            <div class="row2">
+              <div><div class="mini-lab">Trực tiếp</div><div class="mini-val" id="kDirLM">—</div></div>
+              <div><div class="mini-lab">Gián tiếp (sub)</div><div class="mini-val" id="kIndLM">—</div></div>
+              <div><div class="mini-lab">Tỷ trọng trực tiếp</div><div class="mini-val" id="kShare">—</div></div>
+              <div><div class="mini-lab" title="Svol sub lấy hàng VDO / Tổng Svol các outlet VDO của NPP (NPP = TEXTBEFORE(ParentName,&quot;-&quot;) trong MDM)">Tỷ trọng gián tiếp</div><div class="mini-val" id="kIndShare">—</div></div>
+            </div>
+            <div class="gauge"><div class="fill" id="kGaugeFill"></div><div class="mk" id="kGaugeMk"></div></div>
+            <div class="gauge-lab"><span>0%</span><span id="kGaugeLab">KPI ≥ 65%</span><span>100%</span></div>
+            <div class="cx-sum" id="kShareLM"></div>
+          </div>
+          <div class="cm-kpi k-d">
+            <div class="lab">Tăng trưởng trực tiếp</div>
+            <div class="row2">
+              <div><div class="mini-lab">LM vs L3M</div><div class="mini-val" id="kGD3">—</div></div>
+              <div><div class="mini-lab">LM vs LY</div><div class="mini-val" id="kGDY">—</div></div>
+            </div>
+            <div class="sub" id="kGDSub"></div>
+          </div>
+          <div class="cm-kpi k-s">
+            <div class="lab">Tăng trưởng gián tiếp (sell-in sub)</div>
+            <div class="row2">
+              <div><div class="mini-lab">LM vs L3M</div><div class="mini-val" id="kGS3">—</div></div>
+              <div><div class="mini-lab">LM vs LY</div><div class="mini-val" id="kGSY">—</div></div>
+            </div>
+            <div class="sub" id="kGSSub"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Zone comparison -->
+      <section id="cmZone" class="panel">
+        <div class="panel-hd">
+          <div><div class="sec-eb">So sánh</div><h2>9 NPP trong <span class="accent">Zone 4</span></h2></div>
+          <div class="meta">Bấm vào một dòng để xem chi tiết NPP đó</div>
+        </div>
+        <div class="tw"><table class="t" id="zoneTable"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+      </section>
+
+      <!-- 3. Flow -->
+      <section id="cmFlow" class="panel">
+        <div class="panel-hd">
+          <div><div class="sec-eb">Cấu trúc thị trường</div><h2>Hàng đi từ <span class="accent" id="flowNppName">NPP</span> tới outlet như thế nào</h2></div>
+          <div class="meta">Độ dày dải = volume tháng trước (LM, k/t)</div>
+        </div>
+        <div class="flow" id="flowGrid"></div>
+        <div class="stack" id="flowStack"></div>
+        <div class="legend">
+          <span><i style="background:var(--c-d)"></i>Trực tiếp (NPP → outlet)</span>
+          <span><i style="background:var(--c-s)"></i>Gián tiếp (NPP → sub, sell-in)</span>
+          <span><i style="background:var(--c-v)"></i>Sub → outlet VOS (sell-out, chỉ tham chiếu, không cộng vào tổng)</span>
+        </div>
+      </section>
+
+      <!-- 4. Growth -->
+      <section id="cmGrowth" class="panel">
+        <div class="panel-hd">
+          <div><div class="sec-eb">Tăng trưởng</div><h2>Volume theo kênh &amp; <span class="accent">phân nhóm outlet</span></h2></div>
+          <div class="meta">Đơn vị k/t · LY = cùng kỳ năm trước · L3M = bình quân 3 tháng · LM = tháng trước</div>
+        </div>
+        <div class="tw"><table class="t" id="growthTable"><thead></thead><tbody></tbody></table></div>
+        <div class="seg">
+          <div class="seg-lab" style="margin-top:6px">Phân nhóm outlet (LM so với L3M)</div>
+          <div id="segBars"></div>
+          <div class="legend" id="segLegend"></div>
+          <table id="segTable" hidden><thead></thead><tbody></tbody></table>
+        </div>
+      </section>
+
+      <!-- 4b. Plan -->
+      <section id="cmPlan" class="panel">
+        <button type="button" class="panel-hd pl-toggle" id="plToggle" aria-expanded="false" aria-controls="plBody">
+          <div><div class="sec-eb">Lộ trình bao phủ 65% <span class="pl-rec">Khuyến nghị</span></div><h2>Outlet VOS <span class="accent">ưu tiên chuyển trực tiếp</span></h2>
+            <div class="meta" id="plMeta"></div></div>
+          <span class="pl-chev" aria-hidden="true">Xem chi tiết ▾</span>
+        </button>
+        <div id="plBody" hidden>
+        <div class="pl-prog" id="plProg"></div>
+        <div class="pl-cards" id="plCards"></div>
+        <div class="pl-rule" id="plRule"></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <div class="seg-tabs" id="plTabs"><button data-v="1" class="on">Đợt 1</button><button data-v="2">Đợt 2</button><button data-v="K">Mối chính sub</button></div>
+          <button type="button" class="btn-s" id="plDl">⬇ Tải Excel đợt đang xem</button>
+        </div>
+        <div class="seg-lab" style="font-size:12px;font-weight:700;color:var(--ink-mid);margin-bottom:6px">Giao việc theo SR</div>
+        <div class="tw pl-sr"><table class="t" id="plSr"><thead></thead><tbody></tbody></table></div>
+        <div class="tw"><table class="t" id="plTable"><thead></thead><tbody></tbody></table></div>
+        <div class="small muted" id="plCount" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+      <!-- 5. Subs -->
+      <section id="cmSubs" class="panel">
+        <div class="panel-hd">
+          <div><div class="sec-eb">Bảng sub</div><h2>Sub Distributor &amp; <span class="accent">outlet VOS</span></h2></div>
+          <div style="display:flex;gap:10px;align-items:center"><div class="meta" id="subMeta"></div><button type="button" class="cx-tg" data-cx="subBody">Xem chi tiết ▾</button></div>
+        </div>
+        <div id="subBody" class="cx-body" hidden>
+        <div class="tw"><table class="t" id="subTable"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+        <div class="howto">Sell-out/sell-in: &lt;70% sub có thể ôm tồn · &gt;130% sub lấy thêm nguồn khác · "ngoài TIP": sell-in không có, chỉ ước tính bằng sell-out. Bấm dòng để xem outlet VOS.</div>
+        </div>
+      </section>
+
+      <!-- 6. Area / ward -->
+      <section id="cmArea" class="panel">
+        <div class="panel-hd">
+          <div><div class="sec-eb">Địa bàn</div><h2>Bao phủ theo <span class="accent" id="areaTitle">phường/xã</span></h2></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="seg-tabs" id="areaTabs"><button data-v="ward" class="on">Phường/xã</button><button data-v="area">Khu vực</button></div><button type="button" class="cx-tg" data-cx="areaBody">Xem chi tiết ▾</button></div>
+        </div>
+        <div class="howto" id="areaHow"></div>
+        <div id="areaBody" class="cx-body" hidden>
+        <div class="tw"><table class="t" id="areaTable"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+        </div>
+      </section>
+
+      <!-- 7. Map (#13) -->
+      <section id="cmMap" class="panel">
+        <div class="panel-hd">
+          <div><div class="sec-eb">Bản đồ</div><h2>Outlet trên <span class="accent">địa bàn</span></h2><div class="cx-sum">Xanh = trực tiếp · Đỏ = Đợt 1 · Xám = VOS khác · Vàng = sub</div></div>
+          <button type="button" class="cx-tg" data-cx="mapBody">Mở bản đồ ▾</button>
+        </div>
+        <div id="mapBody" class="cx-body" hidden>
+          <div class="map-box" id="mapBox"></div>
+          <div class="map-leg"><span><i style="background:#00863C"></i>Trực tiếp</span><span><i style="background:#E30613"></i>VOS Đợt 1</span><span><i style="background:#9AA79F"></i>VOS khác</span><span><i style="background:#D4B43B"></i>Sub</span></div>
+          <div class="cx-sum" id="mapNote"></div>
+        </div>
+      </section>
+
+      <!-- 8. Outlet list -->
+      <section id="cmOutlets" class="panel">
+        <div class="panel-hd">
+          <div><div class="sec-eb">Danh sách</div><h2>Outlet <span class="accent" id="olCount"></span></h2></div>
+          <div style="display:flex;gap:10px;align-items:center"><div class="meta">Sắp xếp theo volume LM giảm dần</div><button type="button" class="cx-tg" data-cx="olBody">Xem chi tiết ▾</button></div>
+        </div>
+        <div id="olBody" class="cx-body" hidden>
+        <div class="tools">
+          <input class="search" id="olSearch" type="search" placeholder="Tìm mã, tên outlet, sub, phường, SR…" autocomplete="off">
+          <div class="seg-tabs" id="olTabs"><button data-v="" class="on">Tất cả</button><button data-v="D">Trực tiếp</button><button data-v="S">Sub</button><button data-v="V">VOS</button></div>
+        </div>
+        <div class="tw"><table class="t" id="olTable"><thead></thead><tbody></tbody></table></div>
+        <button class="more" id="olMore" type="button">Xem thêm</button>
+              </div>
+      </section>
+    </div>
+
+    <footer id="cmFoot"></footer>
+  </main>
+</div>
+
+<script>
+const DATA = {"meta":{"source":{"tip_rows":12143,"mdm_rows":16863,"tip_filter":"Region HCM Zone 4, T12/2026, BU GHCM","unmapped_outlets":78,"unmapped_svol_lm":578.0,"subs_referenced_not_in_tip":5},"npps":["PC"],"npp_name":{"PC":"PC-Cong Ty TNHH TM MTV Hung Phat"},"sub_name":{"65002638":"ĐÌNH ĐANG","65029073":"TỐ TRINH 1","65047190":"THIỆN NHUNG","65052543":"Công ty TNHH Thương mại dịch vụ Huy Tài Củ Chi","65600295":"ĐIỀN PHONG","65730612":"AN NHIEN"},"cols":["code","name","channel","type","npp","sub","area","ward","sr","lm","l3m","ly","tier","wave","dist","oa","lat","lon"],"period":"2026-12","plan_rules":{"w1_min":30,"w2_min":15,"max_km":1.5,"sub_cap":0.2,"key_share":0.3,"active":0.5},"type_legend":{"D":"Trực tiếp (VDO, không gồm sub)","S":"Sub Distributor (VDO)","V":"Gián tiếp qua sub (VOS)","X":"Chưa map được NPP"},"summary":{"PC":{"direct_n":147,"sub_n":6,"vos_n":364,"coverage":0.2877,"direct_lm":62417.0,"indirect_lm":24834.0,"vos_lm":24296.0,"direct_l3m":60257.3,"indirect_l3m":23013.7,"direct_ly":53258.0,"indirect_ly":18756.0}},"history":{"periods":["2026-12"],"cov":{"PC":[0.2877]},"prev":null,"diff":{}}},"outlets":[[65000116,"LÀNG NƯỚNG HỒNG ĐÀO","Quan Nhau Top","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",50.0,66.7,60.0,"Platinum","",null,0,10.95101,106.51838],[65001716,"DAM SEN QUAN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",305.0,192.7,300.0,"Platinum","2",0.15,0,10.9769,106.50136],[65001746,"LẨU CÁ ĐUỐI","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",109.0,79.0,318.0,"Gold","2",0.07,0,10.97258,106.49652],[65001913,"VINH XUAN","Quan Nhau Top","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",208.0,328.7,9.0,"Gold","1",0.25,0,10.95643,106.51094],[65002638,"ĐÌNH ĐANG","Sub Distributor","S","PC",null,"HCM 9","Xã Tân An Hội","Bui Thanh Tung",3647.0,3052.0,1498.0,"Bronze","",null,0,10.97326,106.48513],[65002639,"LANG MAI","Quan Nhau Mainstream","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",582.0,390.3,30.0,"Gold","2",0.24,0,10.97484,106.49238],[65003780,"QUAN 203","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",19.0,15.0,5.0,"Bronze","2",0.15,0,10.97242,106.48677],[65003907,"HOA THUAN","Quan Nhau Top","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",450.0,384.7,35.0,"Platinum","",null,0,10.96202,106.50469],[65003992,"KIM MA 2","Group Social","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",448.0,234.3,455.0,"Gold","2",0.55,0,10.9627,106.48265],[65004556,"HAI NGHEO","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Củ Chi","Vu Le Thanh",5.0,6.0,7.0,"Bronze","G",2.98,0,10.98504,106.53169],[65005791,"LƯU BÍCH","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",260.0,191.7,338.0,"Gold","",null,0,10.95895,106.46988],[65006128,"THƯƠNG THƯƠNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",10.0,21.3,7.0,"Bronze","",null,0,10.96911,106.48433],[65006658,"HAI HÙNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",14.0,92.0,15.0,"Gold","2",0.03,0,10.97392,106.50494],[65006659,"TO TRINH 2","Beverage Retail Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",1440.0,1345.0,1400.0,"Gold","",null,0,10.9656,106.49348],[65007407,"CÔ NGUYỆT","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",25.0,56.7,10.0,"Silver","",null,0,10.96484,106.49888],[65007732,"ẨM THỰC BA MIỀN","Group Social","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,91.7,7.0,"Silver","G",2.81,0,10.94111,106.54205],[65007838,"HAI SA","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Long Nguyen Thanh",1012.0,807.3,641.0,"Platinum","",null,0,11.04217,106.45815],[65008024,"ỐC TÍT","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",375.0,330.3,310.0,"Platinum","2",0.16,0,10.97776,106.49158],[65008130,"HÀ TĂNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Cuong Nguyen Xuan Manh",31.0,33.0,3.0,"Bronze","2",0.12,0,10.98586,106.49723],[65009073,"DL BA THACH","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",0.0,44.7,21.0,"Silver","",null,0,10.95844,106.50722],[65009173,"CÔ NĂM","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",20.0,21.7,6.0,"Bronze","2",0.06,0,10.96325,106.46452],[65009180,"DŨNG TIẾN","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",24.0,9.3,4.0,"Silver","G",0.12,0,10.968,106.5014],[65009324,"NGỌC UYÊN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",35.0,19.0,4.0,"Bronze","2",0.27,0,10.98033,106.49314],[65010405,"TH VĂN NHỰT","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",0.0,6.3,17.0,"Silver","",null,0,10.96356,106.50723],[65010648,"184 ỐC TRUNG","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",255.0,321.3,257.0,"Gold","2",0.11,0,10.96142,106.50297],[65010974,"QUÁN 271","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",11.0,15.7,8.0,"Gold","2",0.39,0,10.96146,106.47473],[65011038,"Thành Công","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",250.0,233.3,230.0,"Gold","",null,0,10.95968,106.51005],[65011113,"BACH HOA DOLA","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Cuong Nguyen Xuan Manh",452.0,451.3,563.0,"Platinum","",null,0,10.98747,106.49381],[65011143,"NGỌC NGOAN","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,8.0,4.0,"Bronze","G",0.08,0,10.96883,106.4829],[65011144,"PHUONG ANH","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",152.0,126.3,4.0,"Silver","",null,0,10.99984,106.48878],[65011229,"CHÁO LÒNG NAM ĐỊNH 18B","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",425.0,233.7,160.0,"Gold","2",0.4,0,10.98168,106.49434],[65012128,"HỮU HOA SEN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",390.0,354.3,265.0,"Platinum","2",0.04,0,10.97801,106.49302],[65012319,"TRƯỜNG DŨNG","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1425.0,910.0,1005.0,"Platinum","",null,0,10.9519,106.49171],[65012426,"HƯƠNG SANG","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",550.0,553.3,581.0,"Platinum","",null,0,10.96665,106.487],[65013455,"HUỆ PHƯƠNG","Grocery Store","V","PC",65052543,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",7.0,11.7,8.0,"Silver","G",0.18,0,10.96278,106.50918],[65013678,"TH KIM NGỌC","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",4.0,4.0,10.0,"Silver","G",0.33,0,10.97254,106.47042],[65014223,"ANH KHOA","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",10.0,6.3,6.0,"Bronze","G",0.22,0,10.96338,106.48629],[65014252,"MY ĐĂNG","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,3.7,3.0,"Bronze","G",0.19,0,10.95668,106.47397],[65015427,"ĐĂNG KHOA","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,4.0,4.0,"Bronze","G",0.05,0,10.95707,106.4718],[65015499,"THÔNG NHỰT","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,0.0,6.0,"Silver","",null,0,10.96248,106.49537],[65015558,"NGỌC THẢO","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",123.0,199.0,165.0,"Platinum","2",0.21,0,11.01229,106.47557],[65016115,"ỐC ĐÊM 30K","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",349.0,415.7,5.0,"Platinum","2",0.01,0,10.97406,106.50455],[65016116,"HAI ĐIỀN","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,7.3,9.0,"Bronze","G",0.07,0,10.9736,106.50501],[65016956,"MỸ HUYỀN","Grocery Store","V","PC",65600295,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",36.0,32.7,6.0,"Bronze","2",0.11,0,11.00492,106.47533],[65016962,"ÚT TỤ","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",192.0,188.0,230.0,"Gold","",null,0,11.01425,106.47272],[65017016,"CÂY CỌ QUÁN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",286.0,260.7,77.0,"Gold","2",0.79,0,10.98507,106.47492],[65017710,"HÀU 5K","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",380.0,356.0,265.0,"Platinum","2",0.04,0,11.00603,106.47444],[65017999,"ỐC MUỘI","Quan Nhau Economy","V","PC",65600295,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",983.0,849.0,697.0,"Platinum","K",0.1,0,10.96885,106.48275],[65018293,"ỐC HƯƠNG NGÂN","Quan Nhau Economy","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",30.0,46.0,346.0,"Gold","",null,0,10.96079,106.50567],[65019994,"R95 STATION","Group Social","V","PC",65047190,"HCM 9","Xã Củ Chi","Trung Dao Thanh",421.0,210.7,153.0,"Gold","1",0.02,0,10.97246,106.50592],[65020072,"ỐC 68","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",851.0,1041.0,800.0,"Platinum","1",0.07,0,10.96901,106.50602],[65020570,"CHỊ NGA","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",2856.0,2643.0,2659.0,"Platinum","",null,0,10.99615,106.4909],[65020571,"Minh Quan","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",6.0,4.3,6.0,"Bronze","G",0.07,0,10.96032,106.51023],[65020802,"TY TY","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",9.0,6.7,4.0,"Bronze","G",0.14,0,10.95868,106.51076],[65020803,"ANH THƯ ( CÔ HOA)","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",56.0,21.0,7.0,"Bronze","2",0.12,0,10.95889,106.51083],[65021366,"ỐC NHƯ","Quan Nhau Mainstream","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",257.0,270.7,11.0,"Platinum","",null,0,10.96638,106.50073],[65021514,"BIA TƯƠI ĐẦM SEN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",537.0,543.3,350.0,"Platinum","1",0.14,0,10.97153,106.50344],[65021669,"TẠP HOÁ VÂN","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",1.0,2.3,4.0,"Bronze","G",0.33,0,10.95862,106.51536],[65021706,"TH GIÁ CHỢ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",15.0,28.0,17.0,"Silver","",null,0,10.96269,106.4662],[65021707,"TẠP HOÁ HƯƠNG","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",37.0,21.7,5.0,"Bronze","2",0.43,0,10.95035,106.47519],[65021708,"HOẠ MY","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",0.0,1.0,4.0,"Bronze","G",0.18,0,10.95642,106.47379],[65021725,"MAI PHƯƠNG","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",4.0,5.3,5.0,"Bronze","G",0.24,0,10.99569,106.493],[65021938,"TH CHỊ PHƯƠNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",44.0,28.3,6.0,"Bronze","2",0.1,0,10.9884,106.49379],[65021944,"CỬA HÀNG DINH DƯỠNG","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",64.0,25.3,4.0,"Bronze","2",0.26,0,10.98026,106.49327],[65021998,"QUÁN 5 KU","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Vu Le Thanh",4.0,4.0,3.0,"Bronze","G",2.47,0,11.01738,106.53171],[65023695,"THÀNH LAI","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",202.0,197.3,14.0,"Gold","",null,0,10.95833,106.46903],[65023781,"ỐC 24H","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",11.0,31.0,310.0,"Platinum","2",0.14,0,10.97006,106.50646],[65024349,"DUY ANH","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",207.0,190.7,112.0,"Gold","",null,0,10.9988,106.48449],[65024350,"THY MINH","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1312.0,1389.0,1460.0,"Platinum","",null,0,10.95987,106.50562],[65024525,"DẾ CƠM","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",402.0,345.0,24.0,"Platinum","2",0.34,0,10.98095,106.49388],[65024672,"8 CHẤT","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",6.0,12.7,12.0,"Silver","G",0.01,0,10.96907,106.48442],[65024825,"TÂM","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",1200.0,1175.3,1140.0,"Platinum","",null,0,10.97064,106.49055],[65025152,"CẨM TÚ 3","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",68.0,64.7,194.0,"Gold","",null,0,10.95301,106.47233],[65025508,"ÚT GIÀU","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",65.0,28.7,3.0,"Bronze","",null,0,10.99118,106.48373],[65025764,"HƯƠNG TRÀM QUÁN","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",312.0,324.0,205.0,"Gold","G",1.68,0,10.93617,106.51578],[65025854,"THY THY","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",34.0,15.0,4.0,"Bronze","2",0.24,0,11.00274,106.49748],[65025897,"BA HÙNG","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",239.0,229.3,250.0,"Gold","2",0.1,0,10.96783,106.49467],[65026060,"ĐÀ ĐIỂU QUÁN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Vu Le Thanh",4.0,5.0,2.0,"Bronze","G",2.04,0,10.9851,106.52197],[65026328,"ỐC LAN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",99.0,157.7,237.0,"Platinum","1",0.16,0,10.96882,106.50267],[65026371,"HỒNG SƠN","Grocery Store","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",7.0,9.7,3.0,"Bronze","G",0.01,0,10.99223,106.48379],[65026375,"HAN COOK 9292","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,4.3,2.0,"Bronze","G",0.14,0,10.97024,106.5066],[65026402,"QUÁN BIA THẮNG LỢI","Quan Nhau Economy","V","PC",65047190,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",103.0,162.3,10.0,"Silver","2",0.18,0,10.94423,106.45556],[65026527,"Gia bảo","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",8.0,8.7,4.0,"Silver","G",0.24,0,10.97212,106.48798],[65026572,"THANH THẢO (ĐL HUỆ)","Wholesaler","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",7966.0,7076.7,11993.0,"Gold","",null,0,10.99298,106.48393],[65027133,"VƯỜN XOÀI","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",395.0,424.3,400.0,"Platinum","G",1.7,0,10.97848,106.52099],[65027198,"TH ANH (ANH KHANG)","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",127.0,124.0,234.0,"Gold","",null,0,10.96917,106.50409],[65027271,"KIM ANH","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",3.0,3.3,4.0,"Bronze","G",0.38,0,10.98154,106.49528],[65027827,"QUÁN 97","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",245.0,251.7,229.0,"Gold","2",0.16,0,10.98353,106.49539],[65027910,"ỐC CƯỜNG","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",219.0,253.7,176.0,"Gold","2",0.09,0,10.96625,106.50483],[65028258,"CO KHUYEN","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",68.0,34.3,3.0,"Bronze","2",0.04,0,10.98453,106.496],[65028261,"TH CHÚ HÀNH","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",10.0,5.3,5.0,"Bronze","G",0.35,0,10.95604,106.51467],[65028306,"DIỄM NGỌC","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",1333.0,1315.3,1435.0,"Platinum","",null,0,10.97147,106.47349],[65028331,"CHỊ LOAN","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,4.0,2.0,"Bronze","G",0.54,0,10.96742,106.46707],[65028394,"NGỌC THÚY","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,7.3,5.0,"Bronze","G",0.13,0,10.97316,106.47913],[65028398,"HỒNG PHÁT","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",3.0,2.3,0.0,"Bronze","G",0.07,0,10.97691,106.50255],[65028407,"DIỄM PHƯỢNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",80.0,75.0,5.0,"Silver","",null,0,10.97085,106.49669],[65028441,"HOÀNG NAM","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,9.0,5.0,"Bronze","G",0.15,0,10.97856,106.4922],[65028442,"CÔ BẢY","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",32.0,20.3,7.0,"Bronze","2",0.14,0,10.972,106.48424],[65028445,"TH 95","Grocery Store","V","PC",65029073,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",4.0,4.3,4.0,"Bronze","G",0.03,0,10.99172,106.48373],[65028526,"LIÊN","Beer Café","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,8.3,10.0,"Silver","G",0.16,0,10.96963,106.49808],[65028534,"TẠP HÓA ANH HUY","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,5.7,2.0,"Bronze","G",0.13,0,10.96978,106.4977],[65028834,"TH TINA","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",42.0,34.3,8.0,"Silver","2",0.15,0,10.97293,106.48643],[65028835,"TH LIÊN THOẠI","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",15.0,13.3,2.0,"Silver","",null,0,10.97046,106.48592],[65028836,"TH Thanh Van","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",135.0,195.0,8.0,"Silver","",null,0,10.97199,106.48549],[65029073,"TỐ TRINH 1","Sub Distributor","S","PC",null,"HCM 9","Xã Tân An Hội","Bui Thanh Tung",1900.0,1885.0,1640.0,"Bronze","",null,0,10.96126,106.47534],[65029083,"XUÂN HÓA","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",3522.0,3320.7,1545.0,"Platinum","",null,0,10.96948,106.48476],[65029084,"THANH LONG","Group Social","D","PC",null,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",405.0,383.0,190.0,"Silver","",null,0,10.96888,106.49207],[65029242,"ĐL BẢO NHƯ","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1300.0,1310.0,1470.0,"Platinum","",null,0,10.96231,106.50677],[65029321,"QUÁN TƯỚNG TRỌC","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",14.0,23.3,12.0,"Gold","2",0.26,0,10.96302,106.48559],[65029462,"ẨM THỰC LỘC VỪNG","Group Social","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",16.0,21.7,23.0,"Gold","2",0.08,0,10.97814,106.49272],[65029704,"CHỊ NHUNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",20.0,30.0,5.0,"Bronze","2",0.44,0,10.99177,106.49124],[65029707,"QUỲNH THƯ","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,4.0,3.0,"Bronze","G",0.36,0,11.00409,106.50066],[65029724,"Chi Thao Tay","Grocery Store with Home Delivery","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",34.0,146.0,322.0,"Silver","2",0.02,0,10.96468,106.50226],[65030067,"TUẤN MINH","Grocery Store","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",10.0,13.3,3.0,"Silver","G",0.86,0,10.99509,106.46826],[65030101,"HỒNG PHƯƠNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",69.0,45.0,6.0,"Silver","1",0.02,0,11.00262,106.47758],[65030217,"NHẬU BÌNH DÂN","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,5.3,6.0,"Bronze","G",0.13,0,10.96796,106.50921],[65030376,"TƯ MAI","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",12.0,14.3,11.0,"Silver","G",0.42,0,10.98118,106.49672],[65030883,"ỐC HẺM","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,6.7,4.0,"Bronze","G",0.17,0,10.96115,106.51059],[65030913,"NHẤT ĐỈNH","Quan Nhau Economy","V","PC",65047190,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",120.0,62.3,6.0,"Silver","1",0.05,0,10.94553,106.45703],[65030915,"DÊ HOÀNG HÀ","Quan Nhau Economy","V","PC",65047190,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",16.0,93.3,9.0,"Silver","2",0.06,0,10.94541,106.45709],[65030927,"TUẤN MẬP","Group Social","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",320.0,263.3,89.0,"Gold","",null,0,10.96878,106.50662],[65031303,"ĐỨC TÀI QUÁN","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",55.0,40.0,11.0,"Bronze","2",0.06,0,10.98774,106.49338],[65031390,"QUÁN CHERRY","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,24.3,4.0,"Silver","2",1.33,0,10.97572,106.51864],[65031981,"MỘNG","Beverage Retail Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1120.0,1505.0,1125.0,"Platinum","",null,0,10.96486,106.50234],[65032217,"THÚY NGÂN ( BÍCH HẠNH )","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",15.0,40.3,14.0,"Silver","2",0.01,0,10.95985,106.50555],[65032379,"HAI LÚA","Quan Nhau Economy","D","PC",null,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",20.0,61.0,157.0,"Gold","",null,0,11.00665,106.50262],[65032631,"BẾP XƯA","Quan Nhau Top","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",4.0,4.0,2.0,"Silver","G",0.38,0,10.95526,106.48332],[65032632,"QUÁN BỜ KÊNH","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",89.0,47.3,0.0,"Silver","1",0.47,0,10.95471,106.4823],[65032899,"HẢI HÀ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",151.0,172.0,3.0,"Silver","",null,0,11.00233,106.49535],[65033245,"KHÁNH PHƯƠNG","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",5.0,4.3,0.0,"Bronze","G",0.42,0,10.9656,106.51224],[65033250,"CƠM NIÊU TRẦN","Quan An","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,5.7,4.0,"Gold","G",0.18,0,10.96977,106.50787],[65033255,"CÁI LÒ NƯỚNG","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,21.3,3.0,"Silver","2",0.07,0,10.97074,106.50702],[65033260,"QUÁN RẮN 62","Quan Nhau Economy","V","PC",65047190,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",150.0,51.7,5.0,"Bronze","1",0.11,0,10.97032,106.4958],[65033262,"ỐC 30K","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,7.0,4.0,"Bronze","G",0.14,0,10.97755,106.49145],[65033270,"QUAN ĂN UT BICH","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",13.0,15.3,9.0,"Silver","2",0.78,0,10.94453,106.51564],[65033291,"TH MOCA","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",132.0,123.0,227.0,"Gold","",null,0,10.96045,106.50455],[65033323,"TRẦN ANH","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",26.0,11.3,18.0,"Bronze","G",0.11,0,10.96858,106.50331],[65035450,"Hữu Duyên (Gia Ân)","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",555.0,565.7,330.0,"Platinum","",null,0,10.97904,106.50158],[65035643,"TUNG PACIFIC","Quan Nhau Mainstream","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",432.0,370.7,23.0,"Platinum","",null,0,10.9654,106.50501],[65035984,"ỐC BÉ","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,4.7,7.0,"Silver","G",0.08,0,10.96142,106.5061],[65036005,"LẨU GÀ LÁ É","Quan An","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,6.3,5.0,"Bronze","G",1.26,0,10.95803,106.52741],[65037314,"Thịnh Ken","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",112.0,141.3,100.0,"Gold","",null,0,10.98623,106.4962],[65037890,"Xuân Đào","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",400.0,503.3,0.0,"Platinum","",null,0,10.95656,106.47573],[65039001,"XUÂN ĐÀO","Quan Nhau Top","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",8.0,7.3,3.0,"Gold","G",0.16,0,10.96691,106.49289],[65040101,"A HÙNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4.0,6.3,4.0,"Silver","",null,0,10.97792,106.5031],[65041075,"THANH TUYẾN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",29.0,28.3,12.0,"Silver","",null,0,10.97113,106.48197],[65041076,"NGUYỄN THỊ HẠNH","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",10.0,70.7,260.0,"Gold","",null,0,10.9711,106.48247],[65041078,"NGỌC THƠ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,2.7,7.0,"Silver","",null,0,10.97066,106.48255],[65041080,"TH MỸ","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",7.0,10.0,5.0,"Gold","G",0.02,0,10.97099,106.48202],[65041354,"LÝ HOÀNG","Beverage Retail Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",705.0,670.0,1040.0,"Gold","",null,0,10.97409,106.50468],[65041568,"QUÁN NHẬU MUỐI ỚT","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",267.0,235.0,215.0,"Platinum","G",2.83,0,10.988,106.44664],[65041570,"QUÁN TÊ TÊ","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",369.0,387.0,4.0,"Gold","2",1.13,0,10.96881,106.51882],[65041680,"MINH ANH","Grocery Store with Home Delivery","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",230.0,158.0,10.0,"Silver","2",0.01,0,10.99311,106.48618],[65041908,"CHÍNH CƯ","Quan Nhau Top","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",46.0,33.3,31.0,"Platinum","1",0.22,0,10.97426,106.49466],[65041947,"KIM BA","Beverage Retail Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1535.0,1635.0,1371.0,"Platinum","",null,0,10.96547,106.50463],[65042021,"ĐIỂM HẸN BÒ NƯỚNG","Quan Nhau Mainstream","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",380.0,300.3,90.0,"Gold","2",0.4,0,10.98142,106.49249],[65042246,"GHIỀN ỐC","Quan Nhau Mainstream","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",0.0,41.0,4.0,"Silver","",null,0,10.97257,106.50576],[65042247,"BÊ THUI CẦU MÓNG LẨU BÒ 100","Quan Nhau Mainstream","D","PC",null,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",50.0,21.7,4.0,"Gold","",null,0,10.97085,106.49733],[65042431,"QUÁN 86","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",6.0,7.3,13.0,"Bronze","G",0.24,0,10.9781,106.49942],[65042983,"THU THẢO","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",5.0,5.0,17.0,"Silver","G",0.04,0,10.97081,106.48194],[65043122,"QUÁN ĂN HƯƠNG NGỌC","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",7.0,6.3,11.0,"Bronze","G",0.04,0,10.97423,106.48938],[65043150,"QUÁN NHẬU 9 DỪA","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,8.0,14.0,"Bronze","G",0.43,0,10.98156,106.49206],[65043172,"NAM ĐỊNH QUÁN","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",7.0,6.3,5.0,"Bronze","G",0.18,0,10.97699,106.50016],[65043296,"ĐL Huy Vũ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",1005.0,975.0,209.0,"Platinum","",null,0,10.97701,106.49757],[65045250,"QUÁN ĂN PHỐ ĐÊM","Quan An","V","PC",65002638,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",10.0,6.7,3.0,"Silver","G",0.12,0,11.00903,106.47235],[65046095,"TH DIỆU","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",3.0,6.7,24.0,"Silver","G",0.17,0,10.95775,106.50857],[65047190,"THIỆN NHUNG","Sub Distributor","S","PC",null,"HCM 9","Xã Củ Chi","Bui Thanh Tung",1918.0,1849.7,3611.0,"Gold","",null,0,10.95694,106.50508],[65047307,"TỶ LAN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",11.0,19.0,5.0,"Silver","",null,0,10.96735,106.48896],[65047655,"LỢI HƯNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",100.0,101.7,17.0,"Silver","",null,0,10.97198,106.49668],[65047924,"TRIỆU HƯNG","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",2.0,2.0,4.0,"Bronze","G",0.15,0,10.96662,106.48556],[65047925,"HAI ÂN","Beverage Retail Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",600.0,660.0,560.0,"Gold","",null,0,11.00795,106.47237],[65047930,"THU VÂN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",21.0,12.7,12.0,"Silver","G",0.35,0,10.97418,106.47671],[65051400,"TRUNG THÀNH","Beverage Retail Store","D","PC",null,"HCM 9","Xã Tân An Hội","phung le thanh",235.0,260.3,290.0,"Silver","",null,0,10.97725,106.47103],[65051403,"NHƯ THẬT","Beverage Retail Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",125.0,55.0,280.0,"Silver","",null,0,10.96243,106.50402],[65051414,"OANH PHÁT","Beverage Retail Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",352.0,340.7,16.0,"Silver","",null,0,10.98489,106.49597],[65052460,"Cường Ký","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",200.0,173.3,15.0,"Silver","",null,0,10.97023,106.48674],[65052464,"THANH SƠN","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",350.0,343.3,480.0,"Platinum","",null,0,10.96268,106.50353],[65052543,"Công ty TNHH Thương mại dịch vụ Huy Tài Củ Chi","Sub Distributor","S","PC",null,"HCM 9","Xã Tân An Hội","Bui Thanh Tung",13207.0,11994.7,9120.0,"Platinum","",null,0,10.97548,106.48999],[65052580,"CẨM TÚ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",27.0,15.7,742.0,"Platinum","",null,0,10.9774,106.47877],[65053762,"AN BẢO","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",103.0,97.3,5.0,"Gold","",null,0,10.9788,106.5044],[65053765,"THAM DU","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4.0,6.7,0.0,"Bronze","G",0.2,0,10.96902,106.49717],[65054231,"GIA CHÁNH","Quan Nhau Top","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,10.0,17.0,"Gold","G",0.25,0,10.95746,106.50968],[65055006,"KIM HONG","Beverage Retail Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1865.0,1828.3,2370.0,"Platinum","",null,0,10.9639,106.50733],[65055019,"UT THUAN","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",128.0,115.3,3.0,"Silver","",null,0,11.00828,106.4716],[65063673,"LẨU 67K","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,9.3,7.0,"Bronze","G",0.19,0,10.97168,106.4877],[65063789,"Tạp Hoá Anh Đào","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",75.0,63.3,0.0,"Silver","",null,0,10.96868,106.49506],[65063797,"Ngọc Yến","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",13.0,6.3,0.0,"Silver","G",0.03,0,10.97151,106.50749],[65063806,"Tạp Hóa Chị Vân( 20 Bùi Thị He)","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",44.0,21.3,6.0,"Silver","2",0.12,0,10.97199,106.48306],[65064028,"Quán 8 Sang","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",4.0,4.0,6.0,"Bronze","G",0.24,0,10.95092,106.47165],[65064031,"Khói Lam Chiều","Quan Nhau Mainstream","D","PC",null,"HCM 9","Xã Củ Chi","Trung Dao Thanh",460.0,167.7,4.0,"Platinum","",null,0,10.9713,106.50729],[65064198,"Quán Ăn Gia Đình Thanh Vân","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Phú Hòa Đông","Vu Le Thanh",4.0,4.3,5.0,"Bronze","G",1.49,0,11.00982,106.52567],[65064289,"LẨU ĐUÔI BÒ 135","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",6.0,5.7,3.0,"Bronze","G",0.06,0,10.9744,106.48937],[65064309,"QUÁN ĂN NHƯ QUÝ","Quan An","V","PC",65002638,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",15.0,8.7,3.0,"Silver","G",0.02,0,10.99179,106.48373],[65064485,"LẨU BÒ TIMY","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",11.0,9.0,0.0,"Silver","G",0.4,0,10.98145,106.49399],[65064543,"CHỊ HIỀN","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",19.0,9.7,6.0,"Bronze","G",0.04,0,10.97006,106.48115],[65064546,"TÙNG 999","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,7.0,2.0,"Silver","G",0.15,0,10.97129,106.50521],[65064603,"CHÁO LÒNG 47","Quan An","V","PC",65002638,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",5.0,6.7,4.0,"Bronze","G",0.32,0,11.00112,106.47979],[65064977,"QUÁN ĂN AN PHÚC","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,8.0,4.0,"Silver","G",1.05,0,10.98666,106.47006],[65065096,"Đại Lý Phát","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",1000.0,1160.0,0.0,"Platinum","",null,0,10.97268,106.50282],[65065097,"CHÚ TÁT","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",9.0,4.3,0.0,"Bronze","G",0.05,0,10.96192,106.50695],[65065338,"ẨM THỰC NHÀ LÁ","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",58.0,42.0,5.0,"Silver","2",0.06,0,10.97848,106.4932],[65065339,"QUÁN ĂN GIA ĐÌNH","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,5.3,5.0,"Silver","G",0.26,0,10.98283,106.4949],[65065358,"Quán Phạm Ngân","Group Social","D","PC",null,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",350.0,306.7,347.0,"Silver","",null,0,10.96941,106.49265],[65065383,"QUÁN 163","Quan An","V","PC",65002638,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",5.0,5.3,5.0,"Bronze","G",0.1,0,11.00207,106.47798],[65065421,"Lẩu gà lá é","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,6.0,0.0,"Gold","G",0.1,0,10.97193,106.50636],[65065422,"BẾP NHÀ THƯ","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",10.0,7.3,0.0,"Silver","G",0.06,0,10.97343,106.48895],[65065423,"CẦY TƠ ÔNG ÍCH ĐƯỜNG","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",6.0,6.3,0.0,"Bronze","G",0.18,0,10.97926,106.49995],[65065425,"ỐC LẨU NƯỚNG","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,5.3,0.0,"Bronze","G",0.02,0,10.96249,106.50349],[65065429,"QUÁN CƠM GÒ DẦU TUẤN DƯƠNG","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,5.0,0.0,"Bronze","G",0.02,0,10.97759,106.50269],[65065431,"QUÁN NHẬT HÀO","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",7.0,7.0,0.0,"Bronze","G",0.1,0,10.95882,106.51015],[65065433,"CƠM TẤM LONG XUYÊN","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",10.0,7.0,0.0,"Silver","G",0.27,0,10.97888,106.49915],[65065484,"QUÁN ĂN CẨM LINH","Quan An","V","PC",65002638,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",10.0,6.7,0.0,"Silver","G",0.06,0,11.00382,106.47636],[65065498,"Ốc Hè Phố","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",4.0,4.7,0.0,"Bronze","G",0.08,0,10.97148,106.49619],[65065557,"QUÁN ĂN TƯ KHỬ","Quan An","V","PC",65002638,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",5.0,5.7,0.0,"Bronze","G",0.09,0,11.0036,106.47645],[65065659,"QUÁN ĂN NGỌC HÒA","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",11.0,10.7,0.0,"Silver","G",0.26,0,10.97865,106.49925],[65065702,"QUÁN ĂN BÀ TÁM","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",10.0,7.3,0.0,"Bronze","G",0.21,0,10.97206,106.48877],[65065708,"QUÁN ĂN NGÂN KÝ","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",10.0,10.7,0.0,"Silver","G",0.05,0,10.97616,106.49057],[65065734,"Hàu 5k","Quan Nhau Economy","V","PC",65047190,"HCM 9","Xã Củ Chi","Trung Dao Thanh",0.0,3.3,0.0,"Bronze","G",0.07,0,10.96321,106.50381],[65065737,"QUÁN ĂN CƯỜNG KÝ","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",11.0,7.7,0.0,"Silver","G",0.01,0,10.97025,106.48683],[65065739,"Gỏi bò Vũ Ngọc","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,4.7,0.0,"Gold","G",0.03,0,10.96295,106.50349],[65065740,"Cháo Lòng Má Heo","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",8.0,6.0,0.0,"Gold","G",0.15,0,10.96786,106.50561],[65065741,"MÁ TƯ QUÁN II","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,6.7,0.0,"Gold","G",0.12,0,10.97198,106.50371],[65065792,"QUÁN ĂN HẢI KÝ","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",15.0,8.7,0.0,"Silver","G",0.05,0,10.97065,106.48693],[65065798,"CHÁO ẾCH SINGAPORE","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",10.0,7.3,0.0,"Silver","G",0.41,0,10.98126,106.49672],[65065804,"QUÁN NGỌC TRANG","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",8.0,10.3,0.0,"Platinum","G",0.08,0,10.96007,106.50945],[65065805,"LẨU BÒ TIMMY","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,6.0,0.0,"Gold","G",0.06,0,10.96917,106.50625],[65065806,"GÀ TA TAM KỲ","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,4.0,0.0,"Gold","G",0.11,0,10.96827,106.5058],[65065807,"SỦI CẢO CHỢ LỚN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,4.0,0.0,"Gold","G",0.13,0,10.968,106.5057],[65065808,"ỐC BON","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Củ Chi","Trung Dao Thanh",5.0,5.7,0.0,"Bronze","G",0.11,0,10.96795,106.48438],[65065809,"LẨU BÒ VŨ NGỌC","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",10.0,7.0,0.0,"Gold","G",0.18,0,10.96673,106.48529],[65065810,"GỎI VỊT 528","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Củ Chi","Trung Dao Thanh",10.0,7.7,0.0,"Platinum","G",0.24,0,10.96563,106.48507],[65065914,"CƠM NIÊU LÀNG QUÊ VIỆT","Quan An","V","PC",65730612,"HCM 9","Xã Củ Chi","Vu Le Thanh",0.0,2.0,0.0,"Bronze","G",2.85,0,10.98483,106.52975],[65065929,"NO NÊ","Quan Nhau Mainstream","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",20.0,15.0,0.0,"Bronze","2",0.29,0,10.98008,106.50675],[65065930,"QUÁN ĂN TÂM AN","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",15.0,8.3,0.0,"Silver","G",0.24,0,10.97241,106.48765],[65065931,"BÒ NƯỚNG HỒNG HẠNH","Quan Nhau Mainstream","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,5.0,0.0,"Bronze","G",0.12,0,10.9749,106.48971],[65065935,"QUÁN ĂN BẢO CHÂU","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",6.0,6.3,0.0,"Bronze","G",0.13,0,10.99586,106.49205],[65065948,"VỊT 148","Quan Nhau Economy","V","PC",65047190,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",62.0,24.3,0.0,"Bronze","2",0.08,0,10.97152,106.50658],[65066154,"DL ANH KHOA","Beverage Retail Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",462.0,446.7,0.0,"Silver","",null,0,10.9584,106.473],[65066157,"TUAN PHUONG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4494.0,4522.3,0.0,"Platinum","",null,0,10.97755,106.50254],[65067269,"MẬP QUÁN","Quan An","V","PC",65047190,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",34.0,14.0,0.0,"Undefined","G",0.22,0,10.96346,106.48635],[65067385,"ỐC CÂY ĐIỀU","Quan Nhau Mainstream","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,7.7,0.0,"Undefined","G",0.21,0,10.97159,106.5012],[65067572,"HẢI SẢN LIÊU HUY","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",300.0,178.3,0.0,"Undefined","2",0.07,0,10.97071,106.48711],[65067598,"QUÁN THỎ","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,5.7,0.0,"Undefined","G",0.16,0,10.97775,106.49881],[65067642,"LẨU GÀ LÁ É","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,5.0,0.0,"Undefined","G",0.05,0,10.98443,106.49592],[65067799,"QUÁN CÂY XANH","Quan Nhau Mainstream","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",5.0,5.0,0.0,"Undefined","G",0.62,0,10.96433,106.51366],[65067939,"ĐÃ CÁI NƯ QUÁN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",53.0,37.0,0.0,"Undefined","2",0.11,0,10.98584,106.49709],[65067975,"KIM SƠN","Group Social","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",744.0,457.0,0.0,"Undefined","2",0.08,0,10.97199,106.50614],[65068043,"BH Cô Trí","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Cuong Nguyen Xuan Manh",10.0,56.0,0.0,"Undefined","",null,0,10.96933,106.4861],[65068085,"ĐL VÂN THÙY","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",176.0,120.3,0.0,"Undefined","",null,0,11.00785,106.47089],[65068424,"Th Hồng Lê","Grocery Store","V","PC",65052543,"HCM 9","Xã Củ Chi","Cuong Nguyen Xuan Manh",3.0,5.7,0.0,"Undefined","G",0.09,0,10.97745,106.494],[65068425,"TH CÔ Ngân","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Cuong Nguyen Xuan Manh",20.0,20.7,0.0,"Undefined","2",0.02,0,10.97793,106.49324],[65068439,"CUỐN NHÚNG DÂN MỘC","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",6.0,5.7,0.0,"Undefined","G",0.25,0,10.97851,106.49927],[65068441,"TH Bà Tám","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,5.0,0.0,"Undefined","",null,0,10.96258,106.48862],[65068442,"Tuyết Nhung","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",26.0,11.0,0.0,"Undefined","G",0.01,0,10.96829,106.48333],[65068452,"CẦY TƠ ÚT ĐÔNG","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",5.0,4.3,0.0,"Undefined","G",0.2,0,10.96056,106.46875],[65068459,"Th kiên cường","Grocery Store","V","PC",65029073,"HCM 9","Xã Củ Chi","Cuong Nguyen Xuan Manh",0.0,2.0,0.0,"Undefined","G",0.1,0,10.95428,106.47269],[65068480,"QUÁN ĂN HAI CHÂU","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,7.0,0.0,"Undefined","G",0.5,0,10.98307,106.47787],[65068481,"QUÁN CHAY CÔ BẢY","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,5.3,0.0,"Undefined","G",0.1,0,10.97594,106.49013],[65068516,"ỐC CHÂU","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Nguyen Thanh Binh",159.0,162.7,0.0,"Undefined","2",0.12,0,11.0071,106.47327],[65068563,"ỐC Ê HỀ","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,4.7,0.0,"Undefined","G",0.12,0,10.97055,106.49394],[65068564,"TH Hường","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",20.0,33.7,0.0,"Undefined","1",0.07,0,10.9577,106.47082],[65068565,"KHAPKHUN","Quan An","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",5.0,3.0,0.0,"Undefined","G",0.12,0,10.97647,106.50284],[65068566,"BẾP THÁI","Quan An","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",5.0,4.3,0.0,"Undefined","G",0.21,0,10.97585,106.50339],[65068570,"Th Trung Liên","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,4.0,0.0,"Undefined","G",0.18,0,10.97649,106.48923],[65068571,"TH BIN BIN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",4.0,3.0,0.0,"Undefined","G",0.18,0,10.97652,106.48919],[65068622,"ĐL TÍN THÀNH ĐẠT","Beverage Retail Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",1021.0,1044.3,0.0,"Undefined","",null,0,10.97795,106.49339],[65068645,"Lộc Khang","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",320.0,203.7,0.0,"Undefined","",null,0,10.96732,106.48076],[65068701,"CO HONG","Grocery Store","V","PC",65600295,"HCM 9","Phường Sài Gòn","Tran Thanh Tuan",7.0,4.7,0.0,"Undefined","G",0.12,0,10.97243,106.50686],[65068702,"Chị Hồng","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",2.0,3.0,0.0,"Undefined","G",0.12,0,10.96536,106.50114],[65068703,"Như Ý","Grocery Store","V","PC",65052543,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",3.0,7.0,0.0,"Undefined","G",0.19,0,10.97025,106.50574],[65068731,"Th Anh Nhân","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,4.7,0.0,"Undefined","G",0.11,0,10.97605,106.48994],[65068768,"Phát Đạt","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",6.0,5.7,0.0,"Undefined","G",0.02,0,10.98485,106.49616],[65068787,"QUÁN XUÂN TRÌNH","Quan Nhau Economy","D","PC",null,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",210.0,73.3,0.0,"Undefined","",null,0,10.9703,106.49287],[65068803,"HÀO TÂN QUÁN","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",92.0,50.3,0.0,"Undefined","1",0.38,0,10.95448,106.49462],[65069053,"CHÁO VỊT ĐỒNG QUÊ","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",6.0,5.7,0.0,"Undefined","G",0.29,0,10.98054,106.49355],[65069054,"QUÁN LƯƠN HƯƠNG QUÊ","Quan An","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,5.0,0.0,"Undefined","G",0.03,0,10.98498,106.49625],[65069169,"VƯỜN ẨM THỰC 199","Group Social","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",10.0,8.3,0.0,"Undefined","G",3.31,0,10.95073,106.54863],[65069197,"QUÁN NGÃ 3 CHỢ","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",4.0,3.3,0.0,"Undefined","G",0.08,0,10.96886,106.48292],[65069568,"ỐC LAN 2","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",290.0,100.0,0.0,"Undefined","2",0.37,0,10.98158,106.49594],[65070392,"QUÁN ĂN 6 HÙNG","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",5.0,1.7,0.0,"Undefined","G",0.74,0,10.98362,106.47307],[65070417,"THÁI BÌNH QUÁN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",0.0,0.0,0.0,"Undefined","G",0.27,0,10.98017,106.49435],[65070435,"BIA HƠI VIỆT KIỀU","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",581.0,193.7,0.0,"Undefined","2",0.1,0,10.97337,106.50524],[65300298,"DÊ QUỐC KHÁNH","Quan Nhau Top","V","PC",65002638,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",538.0,699.0,159.0,"Platinum","2",0.64,0,10.96161,106.48147],[65300701,"ỐC PHƯỢNG 2","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Nguyen Thanh Binh",549.0,358.3,119.0,"Gold","2",0.07,0,10.97822,106.50373],[65300977,"BA NỐP","Quan Nhau Top","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",600.0,538.7,361.0,"Platinum","1",0.27,0,10.98268,106.49492],[65401360,"TÚ NHƯ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",162.0,162.7,5.0,"Silver","",null,0,10.96996,106.48355],[65404054,"TUẤN TÚ","Beverage Retail Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",1742.0,1364.0,1037.0,"Gold","",null,0,10.97393,106.48917],[65408132,"KHÁNH LINH","Quan Nhau Mainstream","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",84.0,189.3,16.0,"Platinum","2",0.22,0,10.96452,106.48917],[65408133,"CÂY VÚ SỮA","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",5.0,4.0,8.0,"Silver","G",0.07,0,10.97476,106.50143],[65408300,"THANH XUAN","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Long Nguyen Thanh",85.0,69.0,45.0,"Gold","",null,0,11.01847,106.4624],[65408347,"TẤN LỘC","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Thái Mỹ","Nguyen Thanh Binh",36.0,38.7,23.0,"Gold","2",0.45,0,11.03733,106.45004],[65408373,"LIỄU HUỲNH","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",97.0,100.0,7.0,"Silver","",null,0,11.00795,106.47258],[65408494,"QUANG RÂU","Quan Nhau Top","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",694.0,733.3,520.0,"Platinum","K",0.06,0,10.96468,106.5029],[65408495,"TÁM MẬP","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",4.0,4.7,4.0,"Bronze","G",0.86,0,10.97135,106.51517],[65408676,"DƯƠNG SƠN QUÁN","Quan Nhau Top","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",343.0,346.7,186.0,"Platinum","2",0.08,0,10.97565,106.49763],[65408839,"GIÓ ĐỒNG","Quan Nhau Top","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",21.0,31.7,10.0,"Gold","1",0.16,0,10.96169,106.49654],[65409004,"BÙI NGHĨA 2","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",593.0,435.3,304.0,"Platinum","2",0.23,0,10.97142,106.49466],[65409021,"QUÁN NƯỚNG TRANG","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",21.0,20.0,11.0,"Gold","2",0.4,0,10.9805,106.49671],[65409089,"ỐC CÂY XANH","Quan Nhau Economy","V","PC",65002638,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",390.0,352.3,272.0,"Gold","2",0.23,0,10.97227,106.48791],[65409366,"BỒ CÂU QUÁN","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",100.0,45.0,8.0,"Silver","1",0.27,0,10.95972,106.467],[65409413,"THANH THẢO","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",6.0,24.0,9.0,"Silver","2",0.36,0,10.96143,106.47418],[65409434,"HUYỀN TRANG","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",312.0,254.0,157.0,"Gold","2",0.25,0,10.97886,106.49888],[65501337,"PHƯỢNG (HẰNG NHI)","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Long Nguyen Thanh",1210.0,1286.7,590.0,"Platinum","",null,0,11.03391,106.45729],[65503190,"TIEN DAT","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,3.7,5.0,"Bronze","G",0.38,0,10.96156,106.4742],[65503191,"CO CHIN XI","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",72.0,55.0,6.0,"Silver","",null,0,10.96094,106.47057],[65503193,"PHÚC KHANG 1 ( ÁNH HẰNG)","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",26.0,24.3,7.0,"Silver","",null,0,10.94262,106.4543],[65503194,"THANH TRÀ ( CHÚ MẪN)","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",73.0,33.7,4.0,"Bronze","2",0.17,0,10.94435,106.45557],[65503195,"QUOC TIEN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",15.0,13.0,7.0,"Silver","",null,0,10.94653,106.45839],[65503197,"KIM LOAN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",207.0,213.7,174.0,"Gold","",null,0,10.95484,106.47339],[65503198,"TÚ DUY KHANG (TÚ DUY)","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",960.0,950.0,940.0,"Platinum","",null,0,10.95211,106.49103],[65503199,"MY MY","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",3.0,3.7,6.0,"Silver","G",0.09,0,10.95168,106.4936],[65505913,"THU TAM (Khương)","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",222.0,190.7,990.0,"Platinum","",null,0,11.00268,106.47736],[65507252,"CHTH  VŨ CHI","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,8.0,7.0,"Bronze","G",0.18,0,10.97795,106.49175],[65507271,"CH  LAM HUYỀN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",14.0,12.3,5.0,"Silver","G",0.11,0,10.98403,106.49646],[65507324,"VĂN QUANG","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",3.0,3.0,4.0,"Bronze","G",0.04,0,10.97276,106.47987],[65507334,"TH 399","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",81.0,42.0,4.0,"Bronze","",null,0,10.97684,106.47838],[65507335,"TH  QUỲNH THẮM","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",67.0,34.7,172.0,"Gold","",null,0,10.96039,106.5058],[65507340,"TH  TUYẾT ANH","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",30.0,25.3,68.0,"Silver","",null,0,10.96242,106.50322],[65507341,"TH  A LÉN","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",10.0,4.3,8.0,"Silver","G",0.1,0,10.96159,106.503],[65507342,"TUAN DAT","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",22.0,74.0,400.0,"Silver","",null,0,10.9691,106.49083],[65508348,"ANH THY","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,9.0,6.0,"Bronze","G",0.09,0,10.96642,106.49659],[65508350,"TH ANH TRUNG HÒA","Grocery Store","V","PC",65052543,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",4.0,7.0,2.0,"Bronze","G",0.03,0,10.96264,106.50307],[65508359,"TH MINH HẢO","Grocery Store","V","PC",65052543,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",4.0,8.7,10.0,"Silver","G",0.27,0,10.95706,106.51026],[65508367,"MỸ VÂN","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",3.0,3.7,6.0,"Bronze","G",0.11,0,10.97031,106.49581],[65508371,"TH Kim Yến ( Quốc Bảo )","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,133.3,6.0,"Bronze","",null,0,10.9781,106.50312],[65508373,"TH LUẬN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",6.0,7.0,4.0,"Bronze","G",0.37,0,10.98199,106.49426],[65508377,"HỒNG THANH","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",223.0,194.0,134.0,"Gold","",null,0,10.95664,106.47167],[65508403,"TH CÔ ÚT","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,2.0,0.0,"Silver","",null,0,10.97633,106.49798],[65508404,"TH CHÚ DŨNG","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",8.0,8.3,0.0,"Bronze","G",0.09,0,10.97458,106.49609],[65508406,"CH TĨNH VÂN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",6.0,5.3,5.0,"Bronze","G",0.1,0,10.98416,106.49643],[65508413,"THANH PHÚ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",310.0,286.7,252.0,"Platinum","",null,0,10.96831,106.48345],[65508416,"QUỲNH NHƯ (CHÚ THUẬN)","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",253.0,289.3,332.0,"Gold","",null,0,10.96973,106.48113],[65508418,"TRUNG HIẾU","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4.0,2.3,4.0,"Bronze","G",0.1,0,10.96377,106.49656],[65508421,"TH QUỐC HÙNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",101.0,71.7,8.0,"Silver","",null,0,10.96563,106.49629],[65508501,"TH THANH TRUC","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",12.0,8.7,11.0,"Bronze","G",0.28,0,10.98048,106.49349],[65508670,"LÊ HOÀNG","Grocery Store","V","PC",65052543,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",8.0,8.3,14.0,"Silver","G",0.18,0,10.96746,106.50561],[65508780,"KIM CHI","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",13.0,10.7,55.0,"Silver","G",0.47,0,10.96626,106.51292],[65508782,"HOÀNG OANH (CH 120)","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",41.0,17.7,5.0,"Silver","2",0.0,0,10.96694,106.50863],[65508783,"CH GIA BAO","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1.0,3.7,13.0,"Gold","G",0.1,0,10.96135,106.50634],[65508784,"CH MY QUYEN","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",4.0,3.3,6.0,"Silver","G",0.02,0,10.96212,106.50673],[65508812,"HỒNG KHANH","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4.0,12.0,6.0,"Silver","G",0.03,0,10.97052,106.48279],[65508818,"HUỲNH NHƯ","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,4.0,4.0,"Bronze","G",0.02,0,10.9775,106.47863],[65508822,"HOÀNG THÂN 3","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",250.0,248.3,11.0,"Gold","",null,0,10.99197,106.48377],[65508824,"KHÁNH LINH","Grocery Store","V","PC",65600295,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",37.0,37.0,4.0,"Bronze","1",0.18,0,10.99676,106.4858],[65508825,"CÔ KIM","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,6.3,4.0,"Bronze","G",0.29,0,10.99561,106.48632],[65508829,"CH TUAN ANH","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",27.0,11.7,5.0,"Bronze","G",0.1,0,10.96946,106.48274],[65508833,"CH THANH THUY","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4.0,2.3,5.0,"Silver","G",0.02,0,10.97044,106.48674],[65508865,"CH TH HIEN","Grocery Store","D","PC",null,"HCM 9","Xã Thái Mỹ","Long Nguyen Thanh",178.0,156.0,170.0,"Gold","",null,0,11.04828,106.45518],[65508872,"KIM TUẤN","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",2.0,2.3,3.0,"Bronze","G",0.2,0,10.95318,106.48446],[65508873,"CHỊ THỦY","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,136.0,621.0,"Platinum","",null,0,10.95313,106.48626],[65508884,"MINH TIẾN","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",715.0,503.0,570.0,"Platinum","",null,0,10.99897,106.48389],[65508889,"CH CO MEN","Grocery Store","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",5.0,7.0,4.0,"Bronze","G",0.28,0,10.9979,106.48709],[65509021,"TH TRÀ VY","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",35.0,21.7,4.0,"Bronze","2",0.16,0,10.95526,106.4713],[65509023,"TH ÚT","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",2.0,4.0,3.0,"Bronze","G",0.27,0,10.97976,106.49497],[65525430,"NGUYỆT LÊ","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",25.0,13.3,3.0,"Bronze","",null,0,10.97248,106.48006],[65525572,"THANH MAI","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",8.0,5.3,25.0,"Bronze","G",0.04,0,10.9751,106.5002],[65526757,"TH THANH TRUC","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",150.0,186.7,6.0,"Bronze","",null,0,10.95106,106.49412],[65526758,"MI TY","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",41.0,13.7,5.0,"Bronze","G",0.21,0,10.96481,106.48651],[65526759,"TH PHÚC HÀO","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",44.0,92.7,230.0,"Gold","",null,0,10.96358,106.49567],[65526763,"TH 68A","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,3.7,0.0,"Bronze","G",0.38,0,10.98264,106.49857],[65527061,"TH PHƯỚC HẰNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",59.0,43.0,4.0,"Silver","",null,0,10.99969,106.49623],[65527062,"TH THANH TUYỀN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",104.0,106.3,71.0,"Silver","",null,0,11.00465,106.51314],[65527160,"TH CÔ TÂM","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,3.7,0.0,"Bronze","G",0.06,0,10.986,106.49672],[65527165,"TH BÍCH ĐÀO","Grocery Store","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",8.0,9.3,5.0,"Bronze","G",0.22,0,10.99539,106.48379],[65527172,"HẢO LAN","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",91.0,88.7,21.0,"Silver","",null,0,10.99247,106.48378],[65527175,"HOÀNG THÂN 4","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",254.0,237.0,8.0,"Gold","",null,0,10.993,106.4862],[65540079,"CÔ HOA","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",20.0,17.0,2.0,"Gold","",null,0,10.96696,106.50169],[65540080,"NGỌC BÍCH","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",6.0,4.3,8.0,"Bronze","G",0.29,0,10.9694,106.50086],[65540082,"TRƯỜNG PHÁT","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",500.0,516.7,790.0,"Platinum","",null,0,10.95916,106.50707],[65540084,"THANH HIỀN","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",3.0,3.3,4.0,"Silver","G",0.03,0,10.96396,106.50758],[65540094,"THANH VÂN","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",23.0,9.3,11.0,"Silver","G",0.02,0,10.97804,106.50331],[65540096,"KIM PHƯỢNG","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4.0,9.0,3.0,"Bronze","G",0.16,0,10.97392,106.49895],[65540097,"HUY HOÀNG","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",9.0,5.3,7.0,"Bronze","G",0.05,0,10.97089,106.49622],[65540098,"PHÁT TUẤN","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",21.0,7.0,4.0,"Bronze","G",0.02,0,10.971,106.49662],[65540100,"TRONG QUAN","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",52.0,39.7,6.0,"Bronze","1",0.09,0,10.97745,106.49402],[65540101,"SONG TRANG","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,6.0,0.0,"Bronze","G",0.25,0,10.9834,106.49767],[65540118,"CHÚ LONG","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",6.0,3.0,3.0,"Bronze","G",0.44,0,10.99223,106.49133],[65540119,"HÙNG THỦY","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",8.0,7.0,4.0,"Bronze","G",0.14,0,10.98695,106.49497],[65540121,"THANH VAN","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",2.0,5.0,6.0,"Silver","G",0.46,0,10.95597,106.49254],[65540123,"CÔ YÊN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",2.0,5.0,5.0,"Bronze","G",0.45,0,10.99208,106.49127],[65540124,"THỦY","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",276.0,258.3,322.0,"Gold","",null,0,10.97217,106.47345],[65540125,"QUỲNH NHƯ","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",8.0,2.7,8.0,"Bronze","G",0.47,0,10.94974,106.46122],[65540126,"THU HANG","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",2.0,3.0,4.0,"Bronze","G",0.27,0,10.96563,106.48475],[65540127,"KHANH HOA","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",25.0,18.0,3.0,"Bronze","2",0.01,0,10.94262,106.45418],[65540128,"PHUONG TUYEN","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",70.0,34.7,5.0,"Bronze","2",0.03,0,10.94299,106.45446],[65540227,"PHƯƠNG VY","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",1500.0,1544.0,1625.0,"Platinum","",null,0,10.96123,106.50877],[65540276,"TẤN HẰNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",63.0,50.3,4.0,"Bronze","1",0.03,0,11.00829,106.47188],[65540283,"TH GIÀU","Grocery Store","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",11.0,11.7,8.0,"Silver","G",0.24,0,11.01005,106.47037],[65540288,"TH ANH ĐỨC","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",13.0,49.3,16.0,"Silver","",null,0,10.97422,106.50176],[65540289,"TH TÍ BO","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,10.0,38.0,"Bronze","G",0.03,0,10.97494,106.50007],[65540309,"KIM ÁNH","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",185.0,187.3,30.0,"Gold","",null,0,10.98814,106.49285],[65540403,"QUỲNH ANH","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",4.0,3.0,0.0,"Bronze","G",0.45,0,10.98236,106.49926],[65540406,"TUẤN ANH","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,7.3,10.0,"Bronze","G",0.41,0,10.98175,106.49407],[65540418,"TH HOÀNG THÂN","Grocery Store","D","PC",null,"HCM 9","Xã Thái Mỹ","Long Nguyen Thanh",158.0,115.0,100.0,"Gold","",null,0,11.03364,106.44838],[65540465,"HỮU NAM","Grocery Store","V","PC",65029073,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",10.0,8.7,3.0,"Silver","G",0.04,0,10.99213,106.48349],[65540471,"CH DŨNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",21.0,9.7,29.0,"Bronze","G",0.13,0,10.97015,106.4895],[65540500,"THÚY HÒA","Grocery Store","V","PC",65029073,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",6.0,4.3,3.0,"Bronze","G",0.03,0,10.99289,106.48366],[65600295,"ĐIỀN PHONG","Sub Distributor","S","PC",null,"HCM 9","Xã Tân An Hội","Bui Thanh Tung",2252.0,2266.7,1092.0,"Silver","",null,0,10.96686,106.48579],[65600384,"QUỲNH NGỌC 1","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",152.0,156.7,42.0,"Gold","",null,0,10.99734,106.48428],[65600618,"KHÁNH DUY","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",0.0,1.0,2.0,"Bronze","G",0.24,0,10.97428,106.47389],[65700090,"CÔ DUYÊN","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",4.0,2.7,5.0,"Bronze","G",0.22,0,10.95783,106.50535],[65700142,"NGUYỆT","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",6.0,4.7,5.0,"Silver","G",0.17,0,10.96099,106.49513],[65700199,"CHỊ VỊNH","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",6.0,6.7,3.0,"Bronze","G",0.31,0,10.99068,106.49161],[65700322,"TH ANH DŨNG","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",74.0,35.0,3.0,"Bronze","2",0.04,0,10.94692,106.45834],[65700587,"CÔ HAI","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,36.7,125.0,"Gold","",null,0,10.97536,106.49631],[65700619,"PHÚ VY","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,8.7,3.0,"Bronze","G",0.1,0,10.96952,106.48271],[65700987,"TH MAI THI","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",2.0,2.0,5.0,"Bronze","G",0.02,0,10.95319,106.48606],[65701137,"TH 27","Grocery Store","V","PC",65029073,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",12.0,10.3,4.0,"Bronze","G",0.28,0,11.00905,106.47554],[65701328,"TH 15 (ANH HÀO)","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,3.3,7.0,"Bronze","G",0.28,0,10.97909,106.49564],[65701349,"TH THANH HÀ","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",26.0,16.3,0.0,"Bronze","2",0.14,0,10.9445,106.4558],[65701755,"Shop Hương","Grocery Store","V","PC",65047190,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",19.0,16.7,9.0,"Bronze","2",0.06,0,11.00881,106.47153],[65701793,"Dat Thanh","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,9.7,7.0,"Silver","G",0.02,0,10.96888,106.49192],[65702570,"TH KHÁNH NGÂN","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Long Nguyen Thanh",87.0,57.3,3.0,"Silver","",null,0,11.0194,106.46182],[65702582,"ANH NHÀN (THIÊN ĐẠT)","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",7.0,5.7,5.0,"Bronze","G",0.15,0,10.97638,106.48954],[65702597,"CHỊ HẠNH","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,5.0,7.0,"Bronze","G",0.17,0,10.97643,106.48935],[65703004,"Ốc Phượng","Quan Nhau Mainstream","V","PC",65730612,"HCM 9","Xã Củ Chi","Trung Dao Thanh",6.0,15.7,5.0,"Gold","2",0.13,0,10.96381,106.50295],[65703487,"NHA HANG SINH THAI VEN SONG","Group Social","V","PC",65052543,"HCM 9","Xã Phú Hòa Đông","Vu Le Thanh",650.0,441.7,300.0,"Gold","G",2.04,0,10.99845,106.53069],[65703679,"TH NUTI","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",37.0,39.0,9.0,"Bronze","1",0.09,0,10.97743,106.49401],[65704795,"TH NĂM THUẬN","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",57.0,30.7,4.0,"Bronze","2",0.03,0,10.94548,106.45677],[65704796,"TH CHỊ THỦY","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",3.0,3.7,2.0,"Bronze","G",0.07,0,10.95729,106.47197],[65704961,"TH THUẬN VY","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",96.0,89.7,7.0,"Silver","",null,0,11.0111,106.47405],[65705151,"TH CÔ ĐĂNG","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Long Nguyen Thanh",112.0,83.7,105.0,"Gold","",null,0,11.0484,106.45525],[65705761,"TƯ DIỆN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",636.0,626.7,510.0,"Platinum","1",0.47,0,10.98284,106.47814],[65706125,"THANH LOAN","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",25.0,11.0,11.0,"Bronze","G",0.01,0,10.97706,106.4975],[65706512,"SÁU TÈO","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",1160.0,1236.7,1050.0,"Platinum","",null,0,11.00415,106.47591],[65706907,"CÔ TUYẾT","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",44.0,16.3,10.0,"Silver","2",0.04,0,10.96678,106.48661],[65707259,"TH CHỊ MAI","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",2.0,2.7,4.0,"Bronze","G",0.05,0,10.95874,106.4693],[65707284,"TH NGỌC ANH","Grocery Store","V","PC",65600295,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",20.0,24.3,3.0,"Bronze","2",0.28,0,11.00143,106.48432],[65707856,"PHONG KÍNH","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",37.0,14.3,2.0,"Bronze","G",0.17,0,10.96949,106.48934],[65707862,"TUYẾT MAI","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,8.3,5.0,"Bronze","G",0.15,0,10.97002,106.48932],[65708085,"CHỊ HẰNG","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",227.0,226.7,291.0,"Gold","",null,0,11.00277,106.46769],[65708277,"NGỌC HÂN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",11.0,23.0,240.0,"Gold","",null,0,10.96199,106.4877],[65708304,"TH MINH HUYỀN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,6.0,4.0,"Bronze","G",0.09,0,10.96305,106.48799],[65709382,"TUYẾT MINH","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",59.0,47.0,8.0,"Silver","",null,0,10.97298,106.48275],[65709383,"TÂY BẮC (CÔ MINH)","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",0.0,0.0,4.0,"Bronze","G",0.09,0,10.97368,106.48313],[65709455,"NƯỚNG NGÓI XƯA","Quan Nhau Economy","V","PC",65047190,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",80.0,30.3,12.0,"Silver","2",0.15,0,10.96998,106.49474],[65710657,"QUÂN VÂN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",12.0,85.7,240.0,"Gold","",null,0,10.96562,106.49764],[65710673,"CÔ TƯ","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",2.0,2.7,7.0,"Silver","G",0.21,0,10.97354,106.49868],[65710838,"HOÀNG ANH","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",407.0,490.7,7.0,"Gold","",null,0,10.96631,106.47289],[65711070,"TH PHÚC KHANG 2","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",24.0,18.3,0.0,"Bronze","",null,0,10.9422,106.454],[65711136,"Dl ANH THỚI","Beverage Retail Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",135.0,90.7,405.0,"Silver","",null,0,10.96687,106.50724],[65712431,"HUỲNH MAI","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",77.0,37.3,5.0,"Silver","2",0.04,0,10.98453,106.49605],[65712776,"TH Ngọc Nhi","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",37.0,37.3,5.0,"Bronze","1",0.18,0,10.97642,106.47679],[65713104,"MANH CUONG","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",16.0,7.0,15.0,"Bronze","G",0.27,0,10.96933,106.5014],[65713114,"THANH TUYỀN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,6.0,9.0,"Bronze","G",0.04,0,10.96598,106.49628],[65713146,"TAP HOA DUNG ( thanh phong )","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",9.0,5.3,5.0,"Bronze","G",0.24,0,10.97368,106.49797],[65714640,"TÚ TÀI","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Củ Chi","Vu Le Thanh",4.0,8.0,6.0,"Bronze","G",2.12,0,10.9893,106.52459],[65714657,"CHỊ HƯƠNG (CHỊ TÀI)","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",20.0,35.7,7.0,"Bronze","1",0.29,0,10.98136,106.50029],[65714658,"TẠP HOÁ HUẾ","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",4.0,7.0,4.0,"Bronze","G",0.09,0,10.97676,106.50257],[65714659,"ANH CUONG  (CÔ BA)","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",10.0,6.7,0.0,"Bronze","",null,0,10.97505,106.4998],[65714660,"6 ĐỦ","Grocery Store","V","PC",65047190,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",102.0,45.3,7.0,"Bronze","2",0.04,0,11.00653,106.47394],[65714666,"NHƯ QUỲNH","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",5.0,4.7,2.0,"Bronze","G",0.22,0,10.9835,106.49737],[65714736,"TH THU","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",0.0,0.0,7.0,"Bronze","G",0.39,0,10.96137,106.47492],[65714761,"MÃNG PHƯỢNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,1.7,8.0,"Silver","",null,0,10.9756,106.50093],[65715444,"BA PHI QUÁN 3","Quan Nhau Economy","V","PC",65730612,"HCM 9","Xã Củ Chi","Vu Le Thanh",11.0,10.7,3.0,"Bronze","G",0.76,0,10.97458,106.51338],[65715882,"CÔ NĂM","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",22.0,24.7,4.0,"Bronze","2",0.05,0,10.979,106.47821],[65715972,"PHƯƠNG NAM","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",30.0,20.0,0.0,"Bronze","",null,0,10.94274,106.45442],[65717445,"ANH HAO","Grocery Store","V","PC",65047190,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",46.0,28.7,7.0,"Bronze","2",0.19,0,11.00972,106.47074],[65717824,"BÉ HAI (CHỊ BA)","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",4.0,3.0,5.0,"Bronze","G",0.22,0,10.962,106.5106],[65717842,"CÔ MAI","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",12.0,8.0,8.0,"Bronze","",null,0,10.96693,106.50865],[65718314,"PHẠM VĂN ĐẠO","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",3.0,3.7,5.0,"Bronze","G",0.14,0,10.95939,106.50834],[65718765,"CHỊ PHƯỢNG","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",18.0,13.7,4.0,"Bronze","G",0.18,0,10.95504,106.4753],[65718766,"TẠP HÓA BẢO LONG","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",6.0,4.0,4.0,"Bronze","G",0.26,0,10.96044,106.46572],[65719019,"TH ANH TRÍ ( Cô Hồng)","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",35.0,42.0,11.0,"Silver","",null,0,10.94555,106.45654],[65719194,"BH CỦ CHI","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",35.0,36.7,6.0,"Silver","",null,0,10.95743,106.47139],[65719521,"PHUONG HANG","Grocery Store","D","PC",null,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",110.0,161.0,12.0,"Gold","",null,0,10.9582,106.51239],[65719604,"THÙY DƯƠNG","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",16.0,7.3,8.0,"Bronze","G",0.13,0,10.96539,106.50008],[65719669,"HOANG KIM","Grocery Store","V","PC",65047190,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",3.0,4.7,5.0,"Bronze","G",0.09,0,10.96074,106.50809],[65719670,"Chi hue ( kit ty )","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",23.0,11.0,5.0,"Bronze","G",0.15,0,10.96104,106.50708],[65719935,"ANH KIỆT","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",403.0,405.0,492.0,"Platinum","",null,0,10.97862,106.47802],[65720034,"CHỊ LOAN","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Long Nguyen Thanh",150.0,111.7,227.0,"Gold","",null,0,11.02182,106.45029],[65720083,"BA 8 REO","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",0.0,2.0,4.0,"Bronze","G",0.05,0,10.96279,106.4658],[65720517,"HOÀNG MINH","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",26.0,11.3,6.0,"Bronze","G",0.02,0,10.97091,106.49648],[65720705,"KIM NGÂN","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",31.0,12.3,4.0,"Bronze","G",0.04,0,10.94569,106.45619],[65720777,"BÔNG LÚA VÀNG","Group Social","V","PC",65002638,"HCM 9","Xã Củ Chi","Vu Le Thanh",9.0,9.7,10.0,"Bronze","G",0.56,0,10.97877,106.5095],[65721050,"GIA HƯNG ( HAI ĐẢM )","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",130.0,163.3,340.0,"Gold","",null,0,10.9754,106.50118],[65722378,"TRÚC QUỲNH","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",38.0,38.0,3.0,"Bronze","1",0.1,0,10.98665,106.49536],[65723049,"HÀO HIỆP","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",48.0,26.3,3.0,"Silver","2",0.19,0,10.98323,106.49632],[65723290,"DŨNG QUÁN","Quan Nhau Economy","V","PC",65052543,"HCM 9","Xã Tân An Hội","Nguyen Thanh Binh",20.0,19.3,11.0,"Platinum","2",0.41,0,10.98068,106.49758],[65723902,"Bích Ly","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",6.0,5.3,10.0,"Silver","G",0.08,0,10.97043,106.48143],[65724812,"ĐỨC TÂM","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",58.0,43.0,9.0,"Bronze","1",0.2,0,10.97965,106.49276],[65724939,"CÔ THU","Grocery Store","V","PC",65600295,"HCM 9","Xã Củ Chi","Tran Thanh Tuan",13.0,24.0,9.0,"Silver","2",0.15,0,10.96842,106.50795],[65725335,"Nha Uyen ( Thanh Dat )","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",123.0,146.7,3.0,"Bronze","",null,0,10.95473,106.48672],[65726314,"GIA BẢO","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",24.0,13.0,4.0,"Silver","G",0.11,0,10.95122,106.49508],[65727152,"ĐẠI LÝ TÙNG","Grocery Store with Home Delivery","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",895.0,889.0,1211.0,"Platinum","",null,0,10.97647,106.49088],[65727535,"KHÁNH HÀ","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",19.0,28.0,8.0,"Bronze","2",0.22,0,10.96342,106.48631],[65727536,"ĐL THANH LIÊM","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",25.0,10.7,6.0,"Silver","G",0.11,0,10.96896,106.48272],[65727549,"MINH TRƯỜNG","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",202.0,234.0,147.0,"Gold","",null,0,10.96337,106.46401],[65728238,"ÚT THƯ","Grocery Store","V","PC",65600295,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",20.0,43.3,5.0,"Silver","2",0.37,0,10.95921,106.49481],[65729073,"TÚ NHI","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Long Nguyen Thanh",252.0,225.0,110.0,"Gold","",null,0,11.01902,106.46207],[65729074,"ÚT TRUNG","Beverage Retail Store","V","PC",65047190,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",73.0,36.3,4.0,"Bronze","1",0.09,0,11.00728,106.47301],[65729154,"TH PHÁT TÀI","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",14.0,6.0,4.0,"Bronze","G",0.08,0,10.95762,106.47205],[65729186,"TH THU LOAN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",0.0,5.0,5.0,"Bronze","G",0.08,0,10.9689,106.48296],[65729205,"CÔ HƯƠNG","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",3.0,5.7,13.0,"Silver","G",0.1,0,10.96347,106.5031],[65729272,"CHỊ HUYỀN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",25.0,17.7,10.0,"Bronze","2",0.11,0,10.97605,106.48998],[65729362,"DÊ TƯƠI 368","Quan Nhau Top","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",548.0,315.3,5.0,"Gold","2",0.24,0,10.96686,106.5108],[65729660,"TÁI NGỘ","Quan Nhau Mainstream","V","PC",65052543,"HCM 9","Xã Củ Chi","Trung Dao Thanh",230.0,225.3,200.0,"Gold","2",0.08,0,10.97073,106.50683],[65729753,"NGỌC HẠNH","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",200.0,199.3,9.0,"Gold","",null,0,10.99233,106.48378],[65730612,"AN NHIEN","Sub Distributor","S","PC",null,"HCM 9","Xã Củ Chi","Bui Thanh Tung",1910.0,1965.7,1795.0,"Bronze","",null,0,10.96439,106.5055],[65730778,"TH YEN NHI","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",132.0,133.3,10.0,"Silver","",null,0,10.99895,106.48392],[65730908,"CHỊ TRANG","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",38.0,23.3,930.0,"Silver","2",0.36,0,10.96039,106.47565],[65731335,"BÒ MƯỜI NỜ","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",2.0,6.3,15.0,"Silver","G",0.39,0,10.96124,106.47511],[65731377,"TH LIÊN","Grocery Store","D","PC",null,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",90.0,126.7,142.0,"Gold","",null,0,10.96678,106.48694],[65732654,"KỲ HÒA QUÁN","Quan Nhau Top","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",114.0,388.0,464.0,"Platinum","2",0.02,0,10.96917,106.49064],[65732709,"THIÊN LÝ","Grocery Store","V","PC",65600295,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",47.0,42.0,4.0,"Bronze","1",0.01,0,10.9912,106.48368],[65732945,"MINH THAO","Grocery Store","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",6.0,6.7,4.0,"Bronze","G",0.01,0,10.99129,106.48372],[65733117,"DÌ TƯ","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",36.0,19.3,4.0,"Bronze","2",0.18,0,10.97245,106.4871],[65733215,"CÔ NGA","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",20.0,8.3,5.0,"Bronze","G",0.09,0,10.98629,106.497],[65733308,"CẬU BA LỤC BÌNH","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",238.0,242.3,7.0,"Gold","1",0.21,0,10.95842,106.47591],[65733309,"QUÁN 37","Quan Nhau Economy","V","PC",65029073,"HCM 9","Xã Tân An Hội","Trung Dao Thanh",268.0,239.0,12.0,"Gold","2",0.21,0,10.95847,106.47594],[65733346,"HOÀNG LAN","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",18.0,14.0,4.0,"Bronze","G",0.07,0,10.94318,106.45483],[65733354,"QUOC ANH","Grocery Store","D","PC",null,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",102.0,55.7,130.0,"Gold","",null,0,11.0062,106.47409],[65733432,"NHU Y","Grocery Store","V","PC",65052543,"HCM 9","Xã Nhuận Đức","Cuong Nguyen Xuan Manh",7.0,7.7,4.0,"Bronze","G",0.15,0,11.0095,106.47099],[65733559,"PHUONG TRANG","Grocery Store","V","PC",65047190,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",10.0,6.7,7.0,"Bronze","G",0.23,0,10.97221,106.48793],[65733561,"PHUONG DEN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",9.0,8.7,2.0,"Bronze","G",0.28,0,10.98018,106.49227],[65733819,"THẾ PHONG","Grocery Store","V","PC",65029073,"HCM 9","Xã Tân An Hội","Tran Thanh Tuan",2.0,2.7,4.0,"Bronze","G",0.11,0,10.95116,106.49513],[65734583,"TH HUYỀN","Grocery Store","V","PC",65052543,"HCM 9","Xã Tân An Hội","Cuong Nguyen Xuan Manh",9.0,12.3,6.0,"Silver","G",0.09,0,10.98416,106.49567]]};
+(function(){
+  'use strict';
+  const M = DATA.meta;
+  const CH_KPI = 0.65;
+  const COLS = M.cols;
+  const IDX = {}; COLS.forEach((c,i)=>IDX[c]=i);
+  const NPPS = M.npps;
+  const ALL = '__ALL__';
+
+  // ---- rows → objects
+  const ROWS = DATA.outlets.map(r=>({
+    code:r[IDX.code], name:r[IDX.name]||'', channel:r[IDX.channel]||'', type:r[IDX.type],
+    npp:r[IDX.npp]||'', sub:r[IDX.sub], area:r[IDX.area]||'', ward:r[IDX.ward]||'(trống)',
+    sr:r[IDX.sr]||'', lm:+r[IDX.lm]||0, l3m:+r[IDX.l3m]||0, ly:+r[IDX.ly]||0,
+    tier:(IDX.tier!=null?r[IDX.tier]:'')||'', wave:(IDX.wave!=null?r[IDX.wave]:'')||'',
+    dist:(IDX.dist!=null?r[IDX.dist]:null), oa:(IDX.oa!=null?+r[IDX.oa]:0),
+    lat:(IDX.lat!=null?r[IDX.lat]:null), lon:(IDX.lon!=null?r[IDX.lon]:null)
+  }));
+  const PR = M.plan_rules || {w1_min:30,w2_min:15,max_km:1.5,sub_cap:0.2,key_share:0.3};
+  const WV = {'1':{l:'Đợt 1',c:'w1'},'2':{l:'Đợt 2',c:'w2'},'K':{l:'Mối chính sub',c:'wk'},'G':{l:'Giữ cho sub',c:'wg'}};
+  let plWave='1', plShown=20;
+  ROWS.forEach(o=>{ o._q = (o.code+' '+o.name+' '+o.ward+' '+o.sr+' '+(o.sub||'')+' '+o.channel).toLowerCase(); });
+  const NPPSET = new Set(NPPS);
+  const BY_NPP = {}; NPPS.forEach(n=>BY_NPP[n]=[]);
+  ROWS.forEach(o=>{ if(NPPSET.has(o.npp)) BY_NPP[o.npp].push(o); });
+  const ZONE_ROWS = ROWS.filter(o=>NPPSET.has(o.npp) && o.type!=='X');
+  const hasData = n => BY_NPP[n] && BY_NPP[n].length>0;
+
+  // tên sub: ưu tiên tên trên dòng S, sau đó meta.sub_name
+  const SUB_ROW = {};
+  ROWS.forEach(o=>{ if(o.type==='S') SUB_ROW[String(o.code)] = o; });
+  const subName = c => { const k=String(c); return (SUB_ROW[k] && SUB_ROW[k].name) || M.sub_name[k] || '(không rõ tên)'; };
+
+  // ---- format vi-VN
+  const nf0 = new Intl.NumberFormat('vi-VN',{maximumFractionDigits:0});
+  const nf1 = new Intl.NumberFormat('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const fN = v => nf0.format(Math.round(v||0));
+  const fP = (r) => (r==null||!isFinite(r)) ? '—' : nf1.format(r*100)+'%';
+  const gr = (a,b) => b>0 ? a/b-1 : null;
+  const fG = g => g==null ? '<span class="na">—</span>' : `<span class="${g>=0?'up':'dn'}">${g>=0?'+':''}${nf1.format(g*100)}%</span>`;
+  const fGt = g => g==null ? '—' : (g>=0?'+':'')+nf1.format(g*100)+'%';
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  const nppLabel = n => n===ALL ? 'Toàn Zone 4' : (hasData(n) ? n : n+' (không có dữ liệu)');
+
+  // ---- aggregation
+  function agg(rows){
+    const a={dN:0,sN:0,vN:0, d:{lm:0,l3m:0,ly:0}, s:{lm:0,l3m:0,ly:0}, v:{lm:0,l3m:0,ly:0}};
+    for(const o of rows){
+      let b=null;
+      if(o.type==='D'){a.dN++;b=a.d;} else if(o.type==='S'){a.sN++;b=a.s;} else if(o.type==='V'){a.vN++;b=a.v;}
+      if(b){b.lm+=o.lm;b.l3m+=o.l3m;b.ly+=o.ly; if(o.ly>0){b.fl=(b.fl||0)+o.lm; b.fy=(b.fy||0)+o.ly;}}
+    }
+    a.cov = (a.dN+a.vN)>0 ? a.dN/(a.dN+a.vN) : null;
+    a.tot = {lm:a.d.lm+a.s.lm, l3m:a.d.l3m+a.s.l3m, ly:a.d.ly+a.s.ly, fl:(a.d.fl||0)+(a.s.fl||0), fy:(a.d.fy||0)+(a.s.fy||0)};
+    a.share = a.tot.lm>0 ? a.d.lm/a.tot.lm : null;
+    a.share3 = a.tot.l3m>0 ? a.d.l3m/a.tot.l3m : null;
+    return a;
+  }
+  function segOf(o){
+    if(!(o.lm>0)) return 'zero';
+    if(!(o.ly>0)) return 'new';
+    if(!(o.l3m>0)) return 'up';
+    const g=o.lm/o.l3m-1;
+    return g>0.10 ? 'up' : (g<-0.10 ? 'down' : 'flat');
+  }
+  const SEGS=[
+    {k:'up',  l:'Tăng (>+10%)', c:'#00863C'},
+    {k:'flat',l:'Ổn định (±10%)', c:'#7FA88E'},
+    {k:'down',l:'Giảm (<−10%)', c:'#E30613'},
+    {k:'new', l:'Mới (LY = 0)', c:'#2980b9'},
+    {k:'zero',l:'Không phát sinh LM', c:'#B8C2BB'}
+  ];
+
+  // ---- state
+  let SEL = ALL, ROWSEL = [], AGG = null;
+  const subSort={k:'lm',d:-1}, areaSort={k:'vN',d:-1}, zoneSort={k:null,d:-1};
+  let areaMode='ward', olType='', olQuery='', olShown=100;
+  const openSubs = new Set();
+
+  // ---- selector
+  function buildSelector(){
+    const sel=$('cmNppSel');
+    const opts = NPPS.length===1 ? NPPS.slice() : [ALL].concat(NPPS);
+    sel.innerHTML = opts.map(n=>`<option value="${esc(n)}">${esc(nppLabel(n))}</option>`).join('');
+    $('cmChips').innerHTML = opts.map(n=>`<button type="button" role="tab" class="cm-chip${(n!==ALL&&!hasData(n))?' nodata':''}" data-npp="${esc(n)}">${esc(nppLabel(n))}</button>`).join('');
+    sel.addEventListener('change',()=>select(sel.value));
+    $('cmChips').addEventListener('click',e=>{const b=e.target.closest('.cm-chip'); if(b) select(b.dataset.npp);});
+  }
+  function select(n){
+    SEL=n; openSubs.clear(); olShown=100;
+    $('cmNppSel').value=n;
+    document.querySelectorAll('#cmChips .cm-chip').forEach(b=>{const on=b.dataset.npp===n; b.classList.toggle('on',on); b.setAttribute('aria-selected',on);});
+    const chip=document.querySelector(`#cmChips .cm-chip[data-npp="${n.replace(/"/g,'\\"')}"]`);
+    if(chip && chip.scrollIntoView && window.innerWidth<860){ try{chip.scrollIntoView({block:'nearest',inline:'center'});}catch(_){} }
+    render();
+  }
+
+  // ---- render all
+  function render(){
+    const empty = SEL!==ALL && !hasData(SEL);
+    $('cmEmpty').style.display = empty ? 'block' : 'none';
+    $('cmBody').style.display = empty ? 'none' : 'block';
+    if(empty){
+      $('cmEmptyTitle').textContent = `${SEL} — chưa có dữ liệu`;
+      $('cmEmptyText').textContent = `Không tìm thấy outlet nào của NPP ${SEL} trong TIP T12/2026 sau khi map MDM. NPP vẫn được giữ trong danh sách để theo dõi; vui lòng kiểm tra lại mapping hoặc chọn NPP khác.`;
+      return;
+    }
+    ROWSEL = SEL===ALL ? ZONE_ROWS : BY_NPP[SEL];
+    AGG = agg(ROWSEL);
+    renderKpi(); renderZone(); renderFlow(); renderGrowth(); plShown=20; renderPlan(); renderVerdict(); renderSubs(); renderArea(); renderOutlets(); renderMap();
+  }
+
+  function setVal(id, text, raw){ const el=$(id); el.textContent=text; if(raw!==undefined) el.dataset.raw = raw==null?'':String(raw); }
+
+  function renderKpi(){
+    const a=AGG;
+    setVal('kTotalN', fN(a.dN+a.sN+a.vN), a.dN+a.sN+a.vN);
+    $('kTotalSub').innerHTML = `Trực tiếp + sub + VOS`;
+    setVal('kDirectN', fN(a.dN), a.dN);
+    $('kDirectSub').innerHTML = `NPP giao thẳng, không gồm sub`;
+    setVal('kVosN', fN(a.vN), a.vN);
+    $('kVosSub').innerHTML = `Lấy hàng từ sub`;
+    setVal('kSubN', fN(a.sN), a.sN);
+    $('kSubSub').innerHTML = a.sN ? `TB <b>${nf1.format(a.vN/a.sN)}</b> outlet VOS/sub` : '';
+    setVal('kCov', fP(a.cov), a.cov==null?'':a.cov);
+    const gapN = a.cov==null ? 0 : Math.max(0, Math.ceil(0.65*(a.dN+a.vN) - a.dN));
+    $('kCov').className = 'val ' + (a.cov!=null && a.cov>=0.65 ? 'up' : 'dn');
+    $('kCovSub').innerHTML = a.cov==null ? 'Mục tiêu 65%' : (gapN>0 ? `Mục tiêu 65% · thiếu <b>${fN(gapN)}</b> outlet` : 'Đạt mục tiêu 65%');
+    setVal('kDirLM', fN(a.d.l3m), a.d.l3m);
+    setVal('kIndLM', fN(a.s.l3m), a.s.l3m);
+    setVal('kShare', fP(a.share3), a.share3==null?'':a.share3);
+    setVal('kIndShare', a.share3==null?'—':fP(1-a.share3), a.share3==null?'':1-a.share3);
+    $('kShareLM').innerHTML = a.share==null ? '' : `Tháng trước (LM): trực tiếp ${fP(a.share)} · gián tiếp ${fP(1-a.share)}`;
+    const pass = a.share3!=null && a.share3>=CH_KPI;
+    $('kShareBadge').innerHTML = a.share3==null ? '' : `<span class="badge ${pass?'pass':'fail'}">${pass?'ĐẠT':'CHƯA ĐẠT'} KPI ≥ 65%</span>`;
+    $('kShare').className = 'mini-val ' + (pass?'up':'dn');
+    const f=$('kGaugeFill'); f.style.width = Math.min(100,(a.share3||0)*100)+'%'; f.classList.toggle('bad',!pass);
+    $('kGaugeMk').style.left = (CH_KPI*100)+'%';
+    $('kGaugeLab').textContent = pass ? 'KPI ≥ 65% · đạt' : `KPI ≥ 65% · thiếu ${nf1.format((CH_KPI-(a.share3||0))*100)} điểm %`;
+    $('kGD3').innerHTML = fG(gr(a.d.lm,a.d.l3m)); $('kGDY').innerHTML = fG(gr(a.d.lm,a.d.ly));
+    $('kGS3').innerHTML = fG(gr(a.s.lm,a.s.l3m)); $('kGSY').innerHTML = fG(gr(a.s.lm,a.s.ly));
+    $('kGDSub').innerHTML = `L3M <b>${fN(a.d.l3m)}</b> · LY <b>${fN(a.d.ly)}</b>`;
+    $('kGSSub').innerHTML = `L3M <b>${fN(a.s.l3m)}</b> · LY <b>${fN(a.s.ly)}</b>`;
+  }
+
+  // ---- generic sortable header
+  function headHtml(cols, st, sortable){
+    return '<tr>'+cols.map(c=>{
+      const cls=[c.l?'l':'', sortable&&c.k?'sortable':''].join(' ').trim();
+      const ar = st && st.k===c.k ? `<span class="ar">${st.d<0?'↓':'↑'}</span>` : '';
+      return `<th class="${cls}" ${c.k?`data-k="${c.k}"`:''}>${c.h}${ar}</th>`;
+    }).join('')+'</tr>';
+  }
+  function sortRows(arr, st){
+    if(!st.k) return arr;
+    return arr.slice().sort((x,y)=>{
+      let a=x[st.k], b=y[st.k];
+      if(a==null && b==null) return 0; if(a==null) return 1; if(b==null) return -1;
+      if(typeof a==='string') return st.d*a.localeCompare(b,'vi');
+      return st.d*(a-b);
+    });
+  }
+  function bindSort(theadEl, st, rerender){
+    theadEl.onclick = e=>{
+      const th=e.target.closest('th.sortable'); if(!th) return;
+      const k=th.dataset.k; if(st.k===k) st.d=-st.d; else {st.k=k; st.d=-1;}
+      rerender();
+    };
+  }
+
+  // ---- Zone table
+  function zoneData(){
+    return NPPS.map(n=>{
+      const has=hasData(n); const a=agg(BY_NPP[n]);
+      return {npp:n, has, dN:a.dN, sN:a.sN, vN:a.vN, cov:a.cov, dLM:a.d.lm, sLM:a.s.lm, share:a.share,
+        g3: has?gr(a.tot.lm,a.tot.l3m):null, gy: has?gr(a.tot.lm,a.tot.ly):null, vLM:a.v.lm};
+    });
+  }
+  const ZCOLS=[{h:'NPP',k:'npp',l:1},{h:'Outlet TT',k:'dN'},{h:'Sub',k:'sN'},{h:'Outlet VOS',k:'vN'},{h:'Bao phủ TT',k:'cov'},
+    {h:'Vol TT LM',k:'dLM'},{h:'Vol GT LM',k:'sLM'},{h:'Tỷ trọng TT',k:'share'},{h:'Tổng LM vs L3M',k:'g3'},{h:'Tổng LM vs LY',k:'gy'}];
+  function renderZone(){
+    const sec=$('cmZone');
+    if(SEL!==ALL){ sec.style.display='none'; return; }
+    sec.style.display='';
+    const t=$('zoneTable');
+    t.tHead.innerHTML=headHtml(ZCOLS,zoneSort,true);
+    bindSort(t.tHead,zoneSort,renderZone);
+    let rows=zoneData();
+    if(zoneSort.k) rows=sortRows(rows,zoneSort);
+    t.tBodies[0].innerHTML = rows.map(r=>{
+      if(!r.has) return `<tr class="nodata" data-npp="${esc(r.npp)}"><td class="l"><b>${esc(r.npp)}</b></td><td colspan="${ZCOLS.length-1}" class="l muted">Không có dữ liệu trong TIP T12/2026</td></tr>`;
+      const pass=r.share>=CH_KPI;
+      return `<tr data-npp="${esc(r.npp)}" title="${esc(M.npp_name[r.npp]||r.npp)}"><td class="l"><b>${esc(r.npp)}</b></td><td>${fN(r.dN)}</td><td>${fN(r.sN)}</td><td>${fN(r.vN)}</td><td>${fP(r.cov)}</td>
+        <td>${fN(r.dLM)}</td><td>${fN(r.sLM)}</td><td><span class="badge ${pass?'pass':'fail'}">${fP(r.share)}</span></td><td>${fG(r.g3)}</td><td>${fG(r.gy)}</td></tr>`;
+    }).join('');
+    const a=AGG;
+    t.tFoot.innerHTML = `<tr><td class="l">Toàn Zone 4</td><td>${fN(a.dN)}</td><td>${fN(a.sN)}</td><td>${fN(a.vN)}</td><td>${fP(a.cov)}</td><td>${fN(a.d.lm)}</td><td>${fN(a.s.lm)}</td><td>${fP(a.share)}</td><td>${fG(gr(a.tot.lm,a.tot.l3m))}</td><td>${fG(gr(a.tot.lm,a.tot.ly))}</td></tr>`;
+    t.tBodies[0].onclick = e=>{ const tr=e.target.closest('tr'); if(tr && !tr.classList.contains('nodata')) { select(tr.dataset.npp); document.getElementById('cmRoot').scrollIntoView({behavior:'smooth',block:'start'}); } };
+  }
+
+  // ---- Flow
+  function renderFlow(){
+    const a=AGG;
+    const name = SEL===ALL ? 'Toàn Zone 4' : SEL;
+    $('flowNppName').textContent = name;
+    const maxV = Math.max(a.d.lm, a.s.lm, a.v.lm, 1);
+    const th = v => Math.max(4, Math.round(44*v/maxV));
+    const totLM=a.tot.lm;
+    const pct = v => totLM>0 ? fP(v/totLM) : '—';
+    $('flowGrid').innerHTML = `
+      <div class="node n-npp"><div class="nl">${SEL===ALL?'8 NPP có dữ liệu':'Nhà phân phối'}</div><div class="nv">${esc(name)}</div>
+        <div class="ns">Tổng volume LM <b style="color:#fff">${fN(totLM)}</b></div><div class="ns">${fN(a.dN+a.sN+a.vN)} outlet trong mạng lưới</div></div>
+      <div class="lk lk-d"><div class="band" style="height:${th(a.d.lm)}px;width:${th(a.d.lm)}px"></div><div class="lt">${fN(a.d.lm)}<span>${pct(a.d.lm)} volume</span></div></div>
+      <div class="node n-d"><div class="nl">Trực tiếp</div><div class="nv">${fN(a.dN)} outlet</div><div class="ns">Svol LM ${fN(a.d.lm)} · bình quân ${a.dN?nf1.format(a.d.lm/a.dN):'—'}/outlet</div></div>
+      <div class="lk lk-s"><div class="band" style="height:${th(a.s.lm)}px;width:${th(a.s.lm)}px"></div><div class="lt">${fN(a.s.lm)}<span>${pct(a.s.lm)} volume</span></div></div>
+      <div class="node n-s"><div class="nl">Sub Distributor</div><div class="nv">${fN(a.sN)} sub</div><div class="ns">Sell-in LM ${fN(a.s.lm)}</div></div>
+      <div class="lk lk-v"><div class="band" style="height:${th(a.v.lm)}px;width:${th(a.v.lm)}px"></div><div class="lt">${fN(a.v.lm)}<span>sell-out (tham chiếu)</span></div></div>
+      <div class="node n-v"><div class="nl">Outlet VOS</div><div class="nv">${fN(a.vN)} outlet</div><div class="ns">Sell-out LM ${fN(a.v.lm)} · SO/SI ${a.s.lm>0?fP(a.v.lm/a.s.lm):'—'}</div></div>`;
+    // band width cho desktop: dải nằm ngang → dùng width 100%
+    if(window.matchMedia('(min-width:861px)').matches){ document.querySelectorAll('#flowGrid .band').forEach(b=>b.style.width='auto'); }
+    const sh=a.share||0, cv=a.cov||0;
+    const seg=(w,c,t)=>`<i style="width:${(w*100).toFixed(2)}%;background:${c}" title="${esc(t)}">${w>=0.3?esc(t):(w>=0.1?esc(t.split(' ').pop()):'')}</i>`;
+    $('flowStack').innerHTML = `
+      <div class="stk-row"><div class="stk-lab">Cơ cấu volume LM</div><div class="stk-bar">${seg(sh,'var(--c-d)','Trực tiếp '+fP(sh))}${seg(1-sh,'var(--c-s)','Gián tiếp '+fP(1-sh))}<div class="mk" style="left:${CH_KPI*100}%"><span>KPI 65%</span></div></div></div>
+      <div class="stk-row"><div class="stk-lab">Cơ cấu outlet (bao phủ)</div><div class="stk-bar">${seg(cv,'var(--c-d)','Trực tiếp '+fP(cv))}${seg(1-cv,'var(--c-v)','Qua sub '+fP(1-cv))}</div></div>
+      <div class="howto">Bao phủ = outlet trực tiếp / (trực tiếp + VOS), không tính sub · mục tiêu 65%.</div>`;
+  }
+
+  // ---- Growth
+  function renderGrowth(){
+    const a=AGG;
+    const t=$('growthTable');
+    t.tHead.innerHTML = '<tr><th class="l">Kênh</th><th>LY</th><th>L3M</th><th>LM</th><th>LM vs L3M</th><th>LM vs LY</th><th title="Chỉ outlet đã có hàng năm trước (LY &gt; 0)">vs LY cùng outlet</th><th>Tỷ trọng LM</th></tr>';
+    const row=(lab,b,cls,share)=>`<tr class="${cls||''}"><td class="l">${lab}</td><td>${fN(b.ly)}</td><td>${fN(b.l3m)}</td><td><b>${fN(b.lm)}</b></td><td>${fG(gr(b.lm,b.l3m))}</td><td>${fG(gr(b.lm,b.ly))}</td><td><b>${fG(gr(b.fl||0,b.fy||0))}</b></td><td>${share}</td></tr>`;
+    const tl=a.tot.lm;
+    t.tBodies[0].innerHTML =
+      row('<span class="ty D">D</span> Trực tiếp', a.d, '', tl>0?fP(a.d.lm/tl):'—') +
+      row('<span class="ty S">S</span> Gián tiếp (sell-in sub)', a.s, '', tl>0?fP(a.s.lm/tl):'—') +
+      `<tr><td class="l"><b>Tổng NPP (D + S)</b></td><td><b>${fN(a.tot.ly)}</b></td><td><b>${fN(a.tot.l3m)}</b></td><td><b>${fN(a.tot.lm)}</b></td><td>${fG(gr(a.tot.lm,a.tot.l3m))}</td><td>${fG(gr(a.tot.lm,a.tot.ly))}</td><td><b>${fG(gr(a.tot.fl,a.tot.fy))}</b></td><td>100,0%</td></tr>` +
+      row('<span class="ty V">V</span> Tham chiếu: sell-out sub → VOS', a.v, 'ref', '<span class="small">không cộng</span>');
+
+    // segments
+    const cnt={D:{},V:{}}; ['D','V'].forEach(t=>SEGS.forEach(s=>cnt[t][s.k]=0));
+    const vol={D:{},V:{}}; ['D','V'].forEach(t=>SEGS.forEach(s=>vol[t][s.k]=0));
+    for(const o of ROWSEL){ if(o.type==='D'||o.type==='V'){ const s=segOf(o); cnt[o.type][s]++; vol[o.type][s]+=o.lm; } }
+    const bar=(t,lab)=>{
+      const n=SEGS.reduce((s,x)=>s+cnt[t][x.k],0);
+      const parts=SEGS.map(s=>{const w=n?cnt[t][s.k]/n:0; return `<i style="width:${(w*100).toFixed(2)}%;background:${s.c}" title="${esc(s.l)}: ${fN(cnt[t][s.k])} outlet (${fP(w)})">${w>=0.08?fP(w):''}</i>`;}).join('');
+      return `<div class="seg-row"><div class="seg-lab">${lab}</div><div class="seg-bar">${parts}</div><div class="seg-n">${fN(n)} outlet</div></div>`;
+    };
+    $('segBars').innerHTML = bar('D','Trực tiếp') + bar('V','VOS (qua sub)');
+    $('segLegend').innerHTML = SEGS.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.l)}</span>`).join('');
+    const st=$('segTable');
+    st.tHead.innerHTML='<tr><th class="l">Nhóm</th><th># Trực tiếp</th><th>Vol LM TT</th><th># VOS</th><th>Sell-out LM VOS</th></tr>';
+    st.tBodies[0].innerHTML = SEGS.map(s=>`<tr><td class="l"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${s.c};margin-right:6px"></i>${esc(s.l)}</td><td>${fN(cnt.D[s.k])}</td><td>${fN(vol.D[s.k])}</td><td>${fN(cnt.V[s.k])}</td><td>${fN(vol.V[s.k])}</td></tr>`).join('');
+  }
+
+  // ---- Subs
+  function subData(){
+    const m=new Map();
+    const get=(code,npp)=>{ const k=String(code); if(!m.has(k)) m.set(k,{code:k,name:subName(k),npp:npp,inTip:false,ly:0,l3m:0,lm:0,vN:0,vLM:0,vos:[]}); return m.get(k); };
+    for(const o of ROWSEL){
+      if(o.type==='S'){ const s=get(o.code,o.npp); s.inTip=true; s.npp=o.npp; s.ly+=o.ly; s.l3m+=o.l3m; s.lm+=o.lm; }
+    }
+    for(const o of ROWSEL){
+      if(o.type==='V' && o.sub!=null){ const s=get(o.sub,o.npp); s.vN++; s.vLM+=o.lm; s.vos.push(o); }
+    }
+    const arr=[...m.values()];
+    arr.forEach(s=>{ s.g3=s.inTip?gr(s.lm,s.l3m):null; s.gy=s.inTip?gr(s.lm,s.ly):null; s.ratio=(s.inTip&&s.lm>0)?s.vLM/s.lm:null; });
+    return arr;
+  }
+  function subCols(){
+    const c=[{h:'Mã sub',k:'code',l:1},{h:'Tên sub',k:'name',l:1}];
+    if(SEL===ALL) c.push({h:'NPP',k:'npp',l:1});
+    return c.concat([{h:'Sell-in LY',k:'ly'},{h:'Sell-in L3M',k:'l3m'},{h:'Sell-in LM',k:'lm'},{h:'LM vs L3M',k:'g3'},{h:'LM vs LY',k:'gy'},
+      {h:'# Outlet VOS',k:'vN'},{h:'Sell-out VOS LM',k:'vLM'},{h:'Sell-out / sell-in',k:'ratio'}]);
+  }
+  function ratioCell(r){
+    if(r==null) return '<span class="na">—</span>';
+    const cls = (r<0.7||r>1.3) ? 'warn' : 'pass';
+    return `<span class="badge ${cls}">${fP(r)}</span>`;
+  }
+  function renderSubs(){
+    const t=$('subTable'), cols=subCols();
+    t.tHead.innerHTML=headHtml(cols,subSort,true);
+    bindSort(t.tHead,subSort,renderSubs);
+    const arr=sortRows(subData(),subSort);
+    const inTip=arr.filter(s=>s.inTip).length, orphan=arr.length-inTip;
+    $('subMeta').innerHTML = `<b>${fN(inTip)}</b> sub trong TIP` + (orphan?` · <b>${fN(orphan)}</b> sub được outlet VOS tham chiếu nhưng không có trong TIP`:'');
+    const nc=cols.length;
+    let html='';
+    for(const s of arr){
+      const open=openSubs.has(s.code);
+      html += `<tr class="sub-row${open?' open':''}" data-code="${esc(s.code)}"><td class="l">${esc(s.code)}</td><td class="l nm" title="${esc(s.name)}">${esc(s.name)}${s.inTip?'':' <span class="badge warn">ngoài TIP</span>'}</td>`+
+        (SEL===ALL?`<td class="l">${esc(s.npp)}</td>`:'')+
+        (s.inTip?`<td>${fN(s.ly)}</td><td>${fN(s.l3m)}</td><td><b>${fN(s.lm)}</b></td>`:'<td class="na">—</td><td class="na">—</td><td class="na">—</td>')+
+        `<td>${fG(s.g3)}</td><td>${fG(s.gy)}</td><td>${fN(s.vN)}</td><td>${fN(s.vLM)}</td><td>${ratioCell(s.ratio)}</td></tr>`;
+      if(open) html += subDetail(s,nc);
+    }
+    t.tBodies[0].innerHTML = html || `<tr><td colspan="${nc}" class="l muted">Không có sub</td></tr>`;
+    const a=AGG;
+    t.tFoot.innerHTML = `<tr><td class="l" colspan="${SEL===ALL?3:2}">Tổng (${fN(a.sN)} sub trong TIP)</td><td>${fN(a.s.ly)}</td><td>${fN(a.s.l3m)}</td><td>${fN(a.s.lm)}</td><td>${fG(gr(a.s.lm,a.s.l3m))}</td><td>${fG(gr(a.s.lm,a.s.ly))}</td><td>${fN(a.vN)}</td><td>${fN(a.v.lm)}</td><td>${ratioCell(a.s.lm>0?a.v.lm/a.s.lm:null)}</td></tr>`;
+    t.tBodies[0].onclick = e=>{
+      const tr=e.target.closest('tr.sub-row'); if(!tr) return;
+      const c=tr.dataset.code; if(openSubs.has(c)) openSubs.delete(c); else openSubs.add(c);
+      renderSubs();
+    };
+  }
+  function subDetail(s,nc){
+    const top=s.vos.slice().sort((x,y)=>y.lm-x.lm);
+    const LIM=30, shown=top.slice(0,LIM);
+    const body = shown.length ? shown.map(o=>`<tr><td class="l">${esc(o.code)}</td><td class="l">${esc(o.name)}</td><td class="l">${esc(o.channel)}</td><td class="l">${esc(o.ward)}${o.oa?'<span class="oa" title="Ngoài địa bàn chính — đang mapping lại">ngoài địa bàn</span>':''}</td><td class="l">${esc(o.sr)}</td><td>${fN(o.ly)}</td><td>${fN(o.l3m)}</td><td><b>${fN(o.lm)}</b></td><td>${fG(gr(o.lm,o.l3m))}</td></tr>`).join('')
+      : `<tr><td class="l muted" colspan="9">Sub này chưa có outlet VOS nào được map.</td></tr>`;
+    return `<tr class="sub-detail"><td colspan="${nc}"><div class="small muted" style="margin-bottom:6px">Outlet VOS của <b>${esc(s.name)}</b> — top ${fN(shown.length)}/${fN(top.length)} theo Svol LM</div>
+      <div class="inner-wrap"><table class="inner"><thead><tr><th class="l">Mã</th><th class="l">Tên outlet</th><th class="l">Kênh</th><th class="l">Phường/xã</th><th class="l">SR</th><th>LY</th><th>L3M</th><th>LM</th><th>LM vs L3M</th></tr></thead><tbody>${body}</tbody></table></div></td></tr>`;
+  }
+
+  // ---- Area / ward
+  function areaData(){
+    const key = areaMode==='ward' ? (o=>o.ward) : (o=>o.area||'(trống)');
+    const m=new Map();
+    for(const o of ROWSEL){
+      if(o.type!=='D' && o.type!=='V') continue;
+      const k=key(o); if(!m.has(k)) m.set(k,{name:k,area:o.area,dN:0,vN:0,dLM:0,vLM:0,npps:new Set()});
+      const r=m.get(k); r.npps.add(o.npp);
+      if(o.type==='D'){r.dN++;r.dLM+=o.lm;} else {r.vN++;r.vLM+=o.lm;}
+    }
+    const arr=[...m.values()];
+    const base=AGG.cov||0;
+    arr.forEach(r=>{ r.cov=(r.dN+r.vN)?r.dN/(r.dN+r.vN):null; r.opp = areaMode==='ward' && r.vN>=20 && r.cov!=null && r.cov<base; r.nppTxt=[...r.npps].join(', '); });
+    return arr;
+  }
+  function renderArea(){
+    const t=$('areaTable');
+    const cols=[{h:areaMode==='ward'?'Phường/xã':'Khu vực',k:'name',l:1}];
+    if(areaMode==='ward') cols.push({h:'Khu vực',k:'area',l:1});
+    if(SEL===ALL) cols.push({h:'NPP',k:'nppTxt',l:1});
+    cols.push({h:'# Trực tiếp',k:'dN'},{h:'# VOS',k:'vN'},{h:'Bao phủ TT',k:'cov'},{h:'Vol TT LM',k:'dLM'},{h:'Sell-out VOS LM',k:'vLM'},{h:'Ghi chú',k:'opp',l:1});
+    t.tHead.innerHTML=headHtml(cols,areaSort,true);
+    bindSort(t.tHead,areaSort,renderArea);
+    const arr=sortRows(areaData(),areaSort);
+    $('areaTitle').textContent = areaMode==='ward'?'phường/xã':'khu vực';
+    t.tBodies[0].innerHTML = arr.map(r=>`<tr class="${r.opp?'opp':''}"><td class="l"><b>${esc(r.name)}</b></td>`+
+      (areaMode==='ward'?`<td class="l">${esc(r.area)}</td>`:'')+
+      (SEL===ALL?`<td class="l small">${esc(r.nppTxt)}</td>`:'')+
+      `<td>${fN(r.dN)}</td><td>${fN(r.vN)}</td><td>${fP(r.cov)}</td><td>${fN(r.dLM)}</td><td>${fN(r.vLM)}</td><td class="l">${r.opp?'<span class="badge opp">Cơ hội mở trực tiếp</span>':''}</td></tr>`).join('');
+    const a=AGG, lead=1+(areaMode==='ward'?1:0)+(SEL===ALL?1:0);
+    t.tFoot.innerHTML=`<tr><td class="l" colspan="${lead}">Tổng (${fN(arr.length)} ${areaMode==='ward'?'phường/xã':'khu vực'})</td><td>${fN(a.dN)}</td><td>${fN(a.vN)}</td><td>${fP(a.cov)}</td><td>${fN(a.d.lm)}</td><td>${fN(a.v.lm)}</td><td></td></tr>`;
+    const nOpp=arr.filter(r=>r.opp).length;
+    const nOa = ROWSEL.filter(o=>o.oa).length;
+    $('areaHow').innerHTML = (areaMode==='ward'
+      ? `<b>Cơ hội mở trực tiếp</b>: ≥ 20 outlet VOS và bao phủ dưới ${fP(a.cov)} — ${fN(nOpp)} phường/xã.`
+      : `Bao phủ theo khu vực.`) + (nOa ? ` · <b>${fN(nOa)}</b> outlet ngoài địa bàn chính (sale team đang mapping lại).` : '');
+  }
+
+  // ---- Outlet list
+  function renderPlan(){
+    const a=AGG, v=ROWSEL.filter(o=>o.type==='V');
+    const by={}; ['1','2','K','G'].forEach(k=>by[k]={n:0,l3m:0});
+    v.forEach(o=>{ const k=by[o.wave]?o.wave:'G'; by[k].n++; by[k].l3m+=o.l3m; });
+    const den=a.dN+a.vN;
+    const covAfter=(n)=>den? (a.dN+n)/den : null;
+    $('plMeta').textContent = `Bao phủ hiện tại ${fP(a.cov)} → sau Đợt 1 ${fP(covAfter(by['1'].n))} → sau Đợt 2 ${fP(covAfter(by['1'].n+by['2'].n))}`;
+    const card=(k,c,sub)=>`<div class="pl-card ${c}"><div class="l">${WV[k].l}</div><div class="v">${fN(by[k].n)}</div><div class="s">${sub} · L3M ${fN(by[k].l3m)} k/t</div></div>`;
+    $('plCards').innerHTML = card('1','w1','Quý tới') + card('2','w2','Các quý sau') + card('K','wk','Giữ, thương lượng riêng') + card('G','wg','Để sub phục vụ');
+    $('plRule').innerHTML = `Đợt 1: L3M ≥ ${PR.w1_min} k/t, cách outlet trực tiếp gần nhất ≤ ${nf1.format(PR.max_km)} km (ước tính theo tọa độ, chưa phải tuyến SR), LM ≥ ${Math.round((PR.active||0.5)*100)}% L3M, mỗi sub mất ≤ ${Math.round(PR.sub_cap*100)}% sell-in/quý, ưu tiên Platinum/Gold · Đợt 2: L3M ≥ ${PR.w2_min} k/t và gần tuyến · Mối chính: outlet chiếm &gt; ${Math.round(PR.key_share*100)}% sell-out của sub.`;
+    const t=$('plTable');
+    t.tHead.innerHTML='<tr><th class="l mh">Mã</th><th class="l stk">Tên outlet</th><th class="l mh">Tier</th>'+(SEL===ALL?'<th class="l mh">NPP</th>':'')+'<th class="l mh">Sub</th><th class="l mh">Phường/xã</th><th class="l">SR</th><th>L3M</th><th class="mh">LM</th><th title="Ước tính theo tọa độ tới outlet trực tiếp gần nhất">Cách TT (km)</th><th class="l mh">Đợt</th></tr>';
+    const arr=v.filter(o=>o.wave===plWave).sort((x,y)=>y.l3m-x.l3m);
+    const shown=arr.slice(0,plShown);
+    t.tBodies[0].innerHTML = shown.map(o=>`<tr><td class="l mh">${esc(o.code)}</td><td class="l nm stk" title="${esc(o.code+' · '+o.name)}">${esc(o.name)}</td><td class="l mh">${esc(o.tier)}</td>`+
+      (SEL===ALL?`<td class="l mh">${esc(o.npp)}</td>`:'')+
+      `<td class="l nm mh" title="${esc(subName(o.sub))}">${esc(subName(o.sub))}</td><td class="l mh">${esc(o.ward)}${o.oa?'<span class="oa">ngoài địa bàn</span>':''}</td><td class="l">${esc(o.sr)}</td><td><b>${fN(o.l3m)}</b></td><td class="mh">${fN(o.lm)}</td><td>${o.dist==null?'—':nf1.format(o.dist)}</td><td class="l mh"><span class="wv ${WV[o.wave].c}">${WV[o.wave].l}</span></td></tr>`).join('')
+      || `<tr><td class="l muted" colspan="11">Không có outlet</td></tr>`;
+    $('plCount').innerHTML = `${fN(shown.length)}/${fN(arr.length)} outlet` + (arr.length>plShown ? ` · <button type="button" class="pl-more" id="plMore">Xem thêm 20</button>` : '');
+    const pm=$('plMore'); if(pm) pm.onclick=()=>{plShown+=20; renderPlan();};
+    // SR (#12)
+    const srm=new Map();
+    arr.forEach(o=>{ const k=o.sr||'(chưa gán SR)'; if(!srm.has(k)) srm.set(k,{n:0,l3m:0,pg:0}); const x=srm.get(k); x.n++; x.l3m+=o.l3m; if(o.tier==='Platinum'||o.tier==='Gold') x.pg++; });
+    const srs=[...srm.entries()].sort((a,b)=>b[1].l3m-a[1].l3m);
+    const st=$('plSr');
+    st.tHead.innerHTML='<tr><th class="l stk">SR</th><th>Số outlet</th><th>L3M (k/t)</th><th class="mh">Platinum/Gold</th></tr>';
+    st.tBodies[0].innerHTML = srs.map(([k,x])=>`<tr><td class="l stk">${esc(k)}</td><td><b>${fN(x.n)}</b></td><td>${fN(x.l3m)}</td><td class="mh">${fN(x.pg)}</td></tr>`).join('') || '<tr><td class="l muted" colspan="4">Không có outlet</td></tr>';
+    // Tiến độ (#14)
+    $('plProg').innerHTML = progressHtml();
+  }
+
+  // ---- tiến độ theo tháng (#14)
+  function progressHtml(){
+    const H=M.history||{}, per=H.periods||[];
+    const lab=p=>p?('T'+p.slice(5)+'/'+p.slice(0,4)):'';
+    if(!H.prev){
+      return `<b>Tiến độ:</b> ${lab(M.period)||'Tháng này'} là mốc đầu tiên — từ tháng sau trang sẽ hiện số outlet đã chuyển từ sub sang trực tiếp và bao phủ thay đổi.`;
+    }
+    const keys = SEL===ALL ? NPPS : [SEL];
+    let v2d=0,d2v=0,nw=0,lost=0;
+    keys.forEach(k=>{const d=(H.diff||{})[k]; if(d){v2d+=d.v2d.length; d2v+=d.d2v.length; nw+=d.new; lost+=d.lost;}});
+    const covs = keys.map(k=>(H.cov||{})[k]||[]);
+    const one = SEL!==ALL ? covs[0] : null;
+    const trend = one && one.length>=2 ? ` · Bao phủ ${fP(one[one.length-2])} → <b>${fP(one[one.length-1])}</b>` : '';
+    return `<b>Tiến độ so với ${lab(H.prev)}:</b> <b>${fN(v2d)}</b> outlet chuyển từ sub sang trực tiếp · ${fN(d2v)} outlet chuyển ngược về sub · ${fN(nw)} outlet mới · ${fN(lost)} outlet rời danh sách${trend}`;
+  }
+
+  // ---- tải Excel (#11): SheetJS nạp lười từ CDN, lỗi thì xuất CSV
+  let XLSX_P=null;
+  function loadXlsx(){
+    if(window.XLSX) return Promise.resolve(window.XLSX);
+    if(!XLSX_P) XLSX_P=new Promise((res,rej)=>{const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload=()=>window.XLSX?res(window.XLSX):rej(); sc.onerror=rej; document.head.appendChild(sc);});
+    return XLSX_P;
+  }
+  function download(name, header, rows){
+    loadXlsx().then(X=>{
+      const ws=X.utils.aoa_to_sheet([header].concat(rows)); ws['!cols']=header.map(h=>({wch:Math.max(10,String(h).length+2)}));
+      const wb=X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Danh sach'); X.writeFile(wb, name+'.xlsx');
+    }).catch(()=>{
+      const q=v=>{v=v==null?'':String(v); return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+      const txt='\ufeff'+[header].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');
+      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download=name+'.csv';
+      document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+    });
+  }
+  function waveRows(w){
+    return ROWSEL.filter(o=>o.type==='V' && o.wave===w).sort((x,y)=>y.l3m-x.l3m)
+      .map(o=>[o.npp, o.code, o.name, o.tier, o.sr, o.ward, o.oa?'Ngoài địa bàn':'', o.sub, subName(o.sub), o.l3m, o.lm, o.ly, o.dist, WV[o.wave].l]);
+  }
+  const WAVE_HDR=['NPP','Mã outlet','Tên outlet','Tier','SR','Phường/xã','Ghi chú','Mã sub','Tên sub','L3M (k/t)','LM (k/t)','LY (k/t)','Cách TT gần nhất (km, ước tính)','Đợt'];
+  function dlWave(w){ const n=(SEL===ALL?'Zone4':SEL); download(`${WV[w].l.replace(/\s+/g,'_')}_${n}_${M.period||''}`, WAVE_HDR, waveRows(w)); }
+
+  // ---- kết luận nhanh (#6)
+  function renderVerdict(){
+    const a=AGG, v=ROWSEL.filter(o=>o.type==='V');
+    const vol=a.share3, cov=a.cov;
+    const box=$('cmVerdict');
+    if(vol==null || cov==null){ $('vdList').innerHTML='<li>Chưa đủ dữ liệu để kết luận.</li>'; return; }
+    const q=(vol>=CH_KPI?'t':'b')+(cov>=0.65?'r':'l');
+    const QN={tr:'Dẫn dắt',tl:'Mạnh volume, phủ hẹp',br:'Phủ rộng, bán mỏng',bl:'Phụ thuộc sub'}[q];
+    const QA={tr:'Giữ nhịp viếng thăm và trưng bày outlet trực tiếp.',
+              tl:'Chuyển dần outlet VOS lớn gần tuyến sang trực tiếp, giữ quan hệ với sub.',
+              br:'Tăng volume trên mỗi outlet trực tiếp (trưng bày, chương trình outlet).',
+              bl:'Chốt chính sách sub, thí điểm 1–2 phường trước khi chuyển.'}[q];
+    const gap=Math.max(0, Math.ceil(0.65*(a.dN+a.vN)-a.dN));
+    const w1=v.filter(o=>o.wave==='1'); const w1v=w1.reduce((s,o)=>s+o.l3m,0);
+    const after=(a.dN+a.vN)? (a.dN+w1.length)/(a.dN+a.vN) : null;
+    box.className = q==='tr' ? '' : (q==='bl' ? 'bad' : 'mid');
+    $('vdList').innerHTML = `
+      <li>${SEL===ALL?'Toàn Zone 4':esc(SEL)} ở ô <b>${QN}</b>: volume trực tiếp <b>${fP(vol)}</b> (KPI 65%) · bao phủ trực tiếp <b>${fP(cov)}</b> (mục tiêu 65%).</li>
+      <li>${gap>0?`Còn thiếu <b>${fN(gap)}</b> outlet để đạt bao phủ 65%. Đợt 1 khuyến nghị chuyển <b>${fN(w1.length)}</b> outlet (L3M ${fN(w1v)} k/t) → bao phủ <b>${fP(after)}</b>.`:'Đã đạt bao phủ 65%.'}</li>
+      <li>Việc cần làm tháng này: ${QA}</li>`;
+    $('vdDl').style.display = w1.length ? '' : 'none';
+  }
+
+  // ---- bản đồ (#13): Leaflet nạp lười khi mở
+  let MAP=null, MAP_LAYER=null, LF_P=null;
+  function loadLeaflet(){
+    if(window.L) return Promise.resolve(window.L);
+    if(!LF_P) LF_P=new Promise((res,rej)=>{
+      const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+      const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload=()=>window.L?res(window.L):rej(); sc.onerror=rej; document.head.appendChild(sc);
+    });
+    return LF_P;
+  }
+  function renderMap(){
+    if($('mapBody').hidden) return;
+    loadLeaflet().then(L=>{
+      if(!MAP){
+        MAP=L.map('mapBox',{preferCanvas:true, zoomControl:true});
+        // Nền bản đồ miễn phí, không cần key:
+        //  - Mở qua web (GitHub Pages): OpenStreetMap (trình duyệt gửi Referer hợp lệ)
+        //  - Mở file trên máy (file://): OSM chặn khi không có Referer -> dùng Esri
+        const OSM=['https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© OpenStreetMap contributors'}];
+        const ESRI=['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}];
+        const BASES = location.protocol==='file:' ? [ESRI, OSM] : [OSM, ESRI];
+        let bi=0, errN=0, base=null;
+        const useBase=i=>{ if(base) base.remove(); errN=0; base=L.tileLayer(BASES[i][0],BASES[i][1]).addTo(MAP);
+          base.on('tileerror',()=>{ errN++; if(errN>=6 && bi<BASES.length-1){ bi++; useBase(bi); } }); };
+        useBase(0);
+      }
+      if(MAP_LAYER) MAP_LAYER.remove();
+      const pts=ROWSEL.filter(o=>o.lat!=null && o.lon!=null);
+      const order={V:0,D:1,S:2}; const sorted=pts.slice().sort((x,y)=>(order[x.type]+(x.wave==='1'?1.5:0))-(order[y.type]+(y.wave==='1'?1.5:0)));
+      const col=o=> o.type==='D'?'#00863C' : o.type==='S'?'#D4B43B' : (o.wave==='1'?'#E30613':'#9AA79F');
+      MAP_LAYER=L.layerGroup(sorted.map(o=>L.circleMarker([o.lat,o.lon],{radius:o.type==='S'?6:(o.wave==='1'?5:3.5), color:'#fff', weight:o.type==='V'&&o.wave!=='1'?0.5:1, fillColor:col(o), fillOpacity:.9})
+        .bindPopup(`<b>${esc(o.name)}</b><br>${esc(o.code)} · ${o.type==='D'?'Trực tiếp':o.type==='S'?'Sub':'VOS'}${o.wave&&o.type==='V'?' · '+WV[o.wave].l:''}<br>SR: ${esc(o.sr)}<br>L3M ${fN(o.l3m)} k/t`))).addTo(MAP);
+      if(pts.length){ MAP.fitBounds(L.latLngBounds(pts.map(o=>[o.lat,o.lon])),{padding:[20,20]}); }
+      setTimeout(()=>MAP.invalidateSize(),50);
+      $('mapNote').textContent = `${fN(pts.length)} outlet có tọa độ. Bấm vào chấm để xem chi tiết.`;
+    }).catch(()=>{ $('mapNote').textContent='Không tải được bản đồ (cần Internet tới cdnjs.cloudflare.com và openstreetmap.org / arcgisonline.com).'; });
+  }
+
+  function renderOutlets(){
+    const t=$('olTable');
+    t.tHead.innerHTML='<tr><th class="l mh">Mã</th><th class="l stk">Tên outlet</th><th class="l mh">Kênh</th><th class="l">Loại</th>'+(SEL===ALL?'<th class="l mh">NPP</th>':'')+'<th class="l mh">Sub</th><th class="l mh">Phường/xã</th><th class="l mh">SR</th><th class="mh">LY</th><th class="mh">L3M</th><th>LM</th><th>LM vs L3M</th></tr>';
+    const q=olQuery.trim().toLowerCase();
+    let arr=ROWSEL;
+    if(olType) arr=arr.filter(o=>o.type===olType);
+    if(q){
+      const sq=q;
+      arr=arr.filter(o=>o._q.includes(sq) || (o.type==='V' && o.sub!=null && subName(o.sub).toLowerCase().includes(sq)));
+    }
+    arr=arr.slice().sort((x,y)=>y.lm-x.lm);
+    const shown=arr.slice(0,olShown);
+    const tyLab={D:'Trực tiếp',S:'Sub',V:'VOS'};
+    t.tBodies[0].innerHTML = shown.map(o=>`<tr><td class="l mh">${esc(o.code)}</td><td class="l nm stk" title="${esc(o.code+' · '+o.name)}">${esc(o.name)}</td><td class="l mh">${esc(o.channel)}</td><td class="l"><span class="ty ${o.type}">${tyLab[o.type]||o.type}</span></td>`+
+      (SEL===ALL?`<td class="l mh">${esc(o.npp)}</td>`:'')+
+      `<td class="l nm mh" title="${o.type==='V'&&o.sub!=null?esc(subName(o.sub)):''}">${o.type==='V'&&o.sub!=null?esc(o.sub)+' · '+esc(subName(o.sub)):'<span class="na">—</span>'}</td><td class="l mh">${esc(o.ward)}${o.oa?'<span class="oa" title="Ngoài địa bàn chính — đang mapping lại">ngoài địa bàn</span>':''}</td><td class="l mh">${esc(o.sr)}</td><td class="mh">${fN(o.ly)}</td><td class="mh">${fN(o.l3m)}</td><td><b>${fN(o.lm)}</b></td><td>${fG(gr(o.lm,o.l3m))}</td></tr>`).join('')
+      || `<tr><td class="l muted" colspan="12">Không có outlet phù hợp</td></tr>`;
+    $('olCount').textContent = `(${fN(shown.length)}/${fN(arr.length)})`;
+    const more=$('olMore');
+    more.style.display = arr.length>olShown ? 'block' : 'none';
+    more.textContent = `Xem thêm ${fN(Math.min(100,arr.length-olShown))} outlet`;
+  }
+
+  function bindStatic(){
+    document.querySelectorAll('#cmRoot .cx-tg').forEach(b=>b.addEventListener('click',()=>{
+      const body=$(b.dataset.cx), open=body.hidden; body.hidden=!open;
+      b.textContent = open ? 'Thu gọn ▴' : (b.dataset.cx==='mapBody'?'Mở bản đồ ▾':'Xem chi tiết ▾');
+      b.setAttribute('aria-expanded', open);
+      if(open && b.dataset.cx==='mapBody') renderMap();
+    }));
+    $('vdDl').addEventListener('click',()=>dlWave('1'));
+    $('plDl').addEventListener('click',()=>dlWave(plWave));
+    $('vdOpen').addEventListener('click',()=>{ if(!$('cmPlan').classList.contains('open')) $('plToggle').click(); $('cmPlan').scrollIntoView({behavior:'smooth'}); });
+    $('plToggle').addEventListener('click',()=>{
+      const sec=$('cmPlan'), open=!sec.classList.contains('open');
+      sec.classList.toggle('open',open); $('plBody').hidden=!open;
+      $('plToggle').setAttribute('aria-expanded',open);
+      sec.querySelector('.pl-chev').textContent = open ? 'Thu gọn ▴' : 'Xem chi tiết ▾';
+    });
+    $('plTabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; plWave=b.dataset.v; plShown=20;
+      document.querySelectorAll('#plTabs button').forEach(x=>x.classList.toggle('on',x===b)); renderPlan();});
+    $('areaTabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; areaMode=b.dataset.v; areaSort.k='vN'; areaSort.d=-1;
+      document.querySelectorAll('#areaTabs button').forEach(x=>x.classList.toggle('on',x===b)); renderArea();});
+    $('olTabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; olType=b.dataset.v; olShown=100;
+      document.querySelectorAll('#olTabs button').forEach(x=>x.classList.toggle('on',x===b)); renderOutlets();});
+    let tmr=null;
+    $('olSearch').addEventListener('input',e=>{clearTimeout(tmr); tmr=setTimeout(()=>{olQuery=e.target.value; olShown=100; renderOutlets();},150);});
+    $('olMore').addEventListener('click',()=>{olShown+=100; renderOutlets();});
+    let lastWide = window.innerWidth>860;
+    window.addEventListener('resize',()=>{ const w=window.innerWidth>860; if(w!==lastWide){ lastWide=w; if($('cmBody').style.display!=='none') renderFlow(); }});
+  }
+
+  function renderStatic(){
+    const s=M.source||{};
+    $('cmDataNote').textContent = `Nguồn: TIP ${M.period?('T'+M.period.slice(5)+'/'+M.period.slice(0,4)):''} Zone 4 + MDM · Đơn vị: k/t · Trực tiếp = outlet VDO (không gồm sub) · Gián tiếp = sub lấy hàng VDO · KPI trực tiếp ≥ 65%`;
+    $('cmFoot').innerHTML = `<b>Chất lượng dữ liệu:</b> ${fN(s.unmapped_outlets)} outlet TIP chưa map được NPP (không tính) · ${fN(s.subs_referenced_not_in_tip)} sub có outlet VOS nhưng không có trong TIP · LY trống tính là 0.`;
+  }
+
+  // expose for tests / portal integration
+  // ===== Portal embed (iframe) — khoá theo NPP đăng nhập, giống Tracking DIP =====
+  (function(){
+    if(window.parent===window) return;
+    const root=document.documentElement; root.classList.add('cm-embed');
+    let lastH=0;
+    function postH(){ const h=Math.ceil(document.body.scrollHeight); if(Math.abs(h-lastH)>2){ lastH=h; try{ parent.postMessage({type:'CM_HEIGHT', height:h}, '*'); }catch(e){} } }
+    if('ResizeObserver' in window) new ResizeObserver(postH).observe(document.body); else setInterval(postH, 800);
+    window.addEventListener('message', e=>{
+      const d=e.data||{};
+      if(d.type!=='CM_SET_NPP') return;
+      root.classList.toggle('cm-locked', !!d.lock);
+      const n = (!d.npp || d.npp==='ALL') ? ALL : d.npp;
+      select(n); setTimeout(postH, 50);
+    });
+    try{ parent.postMessage({type:'CM_READY'}, '*'); }catch(e){}
+    setTimeout(postH, 100);
+  })();
+  window.CM = { select, agg, get state(){return {SEL, AGG};}, ALL };
+
+  buildSelector(); bindStatic(); renderStatic(); select(NPPS.length===1 ? NPPS[0] : ALL);
+})();
+</script>
+</body>
+</html>
